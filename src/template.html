@@ -222,6 +222,12 @@ body.paged .page{display:block}
 }
 
 .navl{display:flex;gap:4px;flex:none}
+.layers{display:none;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:8px}body.explore .layers{display:flex}
+.layers button{flex:1;border:0;border-radius:0;font-size:12.5px;padding:6px 4px;background:transparent}.layers button+button{border-left:1px solid var(--line)}
+:root .layers button{border-radius:0;border:0;background:transparent}:root .layers button+button{border-left:1px solid var(--line)}:root .layers button.on{background:var(--car);color:#fff}
+#attr{display:none;position:fixed;right:10px;bottom:6px;z-index:5;font-size:10px;color:#222;background:rgba(255,255,255,.75);padding:1px 6px;border-radius:4px;max-width:70vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.explore.tiled:not(.paged) #attr{display:block}
+@media (max-width:760px){#attr{bottom:auto;top:var(--pt,150px);right:8px;left:8px;max-width:none;white-space:normal;text-align:right;background:transparent}#attr span{background:rgba(255,255,255,.75);padding:1px 6px;border-radius:4px}}
 .navl button{padding:5px 6px;line-height:0}
 .thm svg{width:16px;height:16px;display:block}.thm .sun{display:none}:root[data-theme=dark] .thm .sun{display:block}:root[data-theme=dark] .thm .moon{display:none}
 .wrap{position:relative}.pthm{position:absolute;top:44px;right:22px;padding:7px 9px;line-height:0}
@@ -290,11 +296,13 @@ body.reading #book{display:flex}
     <button id="toggle">Нысандар мен күнделік ▾</button>
   </div>
   <div id="xtop">
+    <div class="layers" id="xlayers"><button data-b="scheme" class="on">Схема</button><button data-b="topo">Жер бедері</button><button data-b="sat">Спутник</button></div>
     <div class="xrow"><input id="xq" type="search" placeholder="Нысанды іздеу…" aria-label="Нысанды іздеу"><select id="xday" aria-label="Күн"></select></div>
     <button id="xtoggle">Тізім ▾</button>
   </div>
   <div id="places"></div>
 </aside>
+<div id="attr"></div>
 <div id="page" class="page"></div>
 <div id="book" role="dialog" aria-label="Жол күнделігі">
   <div class="bk-top"><button id="bkClose">← Артқа</button><span class="tt">Steppe Odyssey 2026 · Жол күнделігі</span><select id="bkToc" aria-label="Мазмұны"></select></div>
@@ -383,8 +391,10 @@ function fmtDate(iso){const[y,m,d]=iso.split('-').map(Number);return `${d} ${MON
 function hav(a,b){const r=Math.PI/180,dl=(b[1]-a[1])*r,dn=(b[0]-a[0])*r,s=Math.sin(dl/2)**2+Math.cos(a[1]*r)*Math.cos(b[1]*r)*Math.sin(dn/2)**2;return 12742*Math.asin(Math.sqrt(s))}
 
 // projection
-const proj=d3.geoConicConformal().parallels([42,52]).rotate([-68,0]);
-proj.fitExtent([[0,0],[1000,1000]],{type:'MultiLineString',coordinates:days.flatMap(d=>d.segs.map(s=>s.coords))});
+const ROUTE_GEO={type:'MultiLineString',coordinates:days.flatMap(d=>d.segs.map(s=>s.coords))};
+const PROJ_CONIC=d3.geoConicConformal().parallels([42,52]).rotate([-68,0]).fitExtent([[0,0],[1000,1000]],ROUTE_GEO);
+const PROJ_MERC=d3.geoMercator().fitExtent([[0,0],[1000,1000]],ROUTE_GEO);
+let proj=PROJ_CONIC;
 
 // timeline
 const DUR={car:km=>1.4+Math.sqrt(km)*0.15,walk:()=>0.35,'4x4':()=>1.6};
@@ -415,16 +425,51 @@ days.forEach((d,di)=>{
 });
 const TT=T, TOTCAR=carCum, TOTWALK=walkCum, TOTPL=plCum;
 const allSegs=days.flatMap(d=>d.segs);
-const ALLBB=(()=>{const b=days.filter(d=>d.bb).map(d=>d.bb);return[[Math.min(...b.map(x=>x[0][0])),Math.min(...b.map(x=>x[0][1]))],[Math.max(...b.map(x=>x[1][0])),Math.max(...b.map(x=>x[1][1]))]]})();
+let ALLBB=(()=>{const b=days.filter(d=>d.bb).map(d=>d.bb);return[[Math.min(...b.map(x=>x[0][0])),Math.min(...b.map(x=>x[0][1]))],[Math.max(...b.map(x=>x[1][0])),Math.max(...b.map(x=>x[1][1]))]]})();
 
 // base map
 function geoPath(g){const p=new Path2D();d3.geoPath(proj,p)(g);return p}
-const countries=DATA.base.map(f=>({n:f.properties.name,p:geoPath(f)}));
-const lakes=geoPath(DATA.lakes);
+let countries=DATA.base.map(f=>({n:f.properties.name,p:geoPath(f)}));
+let lakes=geoPath(DATA.lakes);
 
-const LBL=[['ҚАЗАҚСТАН',[67.5,48.9],22],['ҚЫРҒЫЗСТАН',[74.6,41.45],13],['ӨЗБЕКСТАН',[63.2,41.6],13],['ҚЫТАЙ',[87.2,44.6],14],['РЕСЕЙ',[60,55.6],14],['ТҮРКІМЕНСТАН',[58.2,39.3],12],['МОҢҒОЛИЯ',[90.2,47.6],12],['ТӘЖІКСТАН',[70.6,38.5],11]].map(([s,ll,f])=>[s,proj(ll),f]);
-const WATER=[['Каспий теңізі',[50.6,43.2]],['Балқаш көлі',[74.6,46.55]],['Ыстықкөл',[77.25,42.42]],['Зайсан көлі',[84.0,48.15]],['Алакөл',[81.75,46.1]],['Арал теңізі',[59.4,45.6]],['Марқакөл',[85.75,48.75]]].map(([s,ll])=>[s,proj(ll)]);
+const LBL0=[['ҚАЗАҚСТАН',[67.5,48.9],22],['ҚЫРҒЫЗСТАН',[74.6,41.45],13],['ӨЗБЕКСТАН',[63.2,41.6],13],['ҚЫТАЙ',[87.2,44.6],14],['РЕСЕЙ',[60,55.6],14],['ТҮРКІМЕНСТАН',[58.2,39.3],12],['МОҢҒОЛИЯ',[90.2,47.6],12],['ТӘЖІКСТАН',[70.6,38.5],11]];let LBL=LBL0.map(([s,ll,f])=>[s,proj(ll),f]);
+const WATER0=[['Каспий теңізі',[50.6,43.2]],['Балқаш көлі',[74.6,46.55]],['Ыстықкөл',[77.25,42.42]],['Зайсан көлі',[84.0,48.15]],['Алакөл',[81.75,46.1]],['Арал теңізі',[59.4,45.6]],['Марқакөл',[85.75,48.75]]];let WATER=WATER0.map(([s,ll])=>[s,proj(ll)]);
 const GP={}; for(const k in G)GP[k]=new Path2D(G[k]);
+function bbOfDay(d){const xs=[],ys=[];d.segs.forEach(s=>s.P.forEach(q=>{xs.push(q[0]);ys.push(q[1])}));d.places.forEach(p=>{if(p.xy){xs.push(p.xy[0]);ys.push(p.xy[1])}});return xs.length?[[Math.min(...xs),Math.min(...ys)],[Math.max(...xs),Math.max(...ys)]]:null}
+function reproject(pr){proj=pr;
+  days.forEach(d=>{d.segs.forEach(s=>{s.P=s.coords.map(c=>proj(c));const p=new Path2D();s.P.forEach((q,i)=>i?p.lineTo(q[0],q[1]):p.moveTo(q[0],q[1]));s.path=p});
+    d.places.forEach(p=>{if(p.lat!=null)p.xy=proj([p.lon,p.lat])});d.bb=bbOfDay(d)});
+  const b=days.filter(d=>d.bb).map(d=>d.bb);ALLBB=[[Math.min(...b.map(x=>x[0][0])),Math.min(...b.map(x=>x[0][1]))],[Math.max(...b.map(x=>x[1][0])),Math.max(...b.map(x=>x[1][1]))]];
+  countries=DATA.base.map(f=>({n:f.properties.name,p:geoPath(f)}));lakes=geoPath(DATA.lakes);
+  LBL=LBL0.map(([s,ll,f])=>[s,proj(ll),f]);WATER=WATER0.map(([s,ll])=>[s,proj(ll)])}
+// base layers (map mode only): own scheme, or web tiles in Mercator
+const TQ=(location.search.match(/[?&]tiles=([^&]+)/)||[])[1];
+const BASES={
+ topo:{max:17,url:(z,x,y)=>`https://${'abc'[(x+y)%3]}.tile.opentopomap.org/${z}/${x}/${y}.png`,attr:'Карта: © OpenTopoMap (CC-BY-SA) · деректер: © OpenStreetMap, SRTM'},
+ sat:{max:18,url:(z,x,y)=>`https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${y}/${x}`,attr:'Спутник: © Esri, Maxar, Earthstar Geographics'}};
+if(TQ){const tpl=decodeURIComponent(TQ);for(const k in BASES)BASES[k].url=(z,x,y)=>tpl.replace('{z}',z).replace('{x}',x).replace('{y}',y).replace('{b}',k)}
+let BASE='scheme';const TILES=new Map();let tilePending=false;
+const useTiles=()=>MODE==='map'&&BASE!=='scheme';
+function tileImg(z,x,y){const key=BASE+'/'+z+'/'+x+'/'+y;let e=TILES.get(key);
+  if(!e){e={img:new Image(),ok:false};e.img.onload=()=>{e.ok=true;if(!tilePending){tilePending=true;requestAnimationFrame(()=>{tilePending=false;draw()})}};e.img.onerror=()=>{e.bad=true};e.img.src=BASES[BASE].url(z,x,y);TILES.set(key,e);
+    if(TILES.size>700){const k0=TILES.keys().next().value;TILES.delete(k0)}}
+  return e}
+function peekTile(z,x,y){return TILES.get(BASE+'/'+z+'/'+x+'/'+y)}
+function drawTiles(k){const B=BASES[BASE],S=proj.scale(),[tx,ty]=proj.translate(),ox=tx-Math.PI*S,oy=ty-Math.PI*S;
+  const z=Math.max(2,Math.min(B.max,Math.round(Math.log2(k*2*Math.PI*S/256)+(DPR>1?.8:0)))),n=2**z,T=2*Math.PI*S/n;
+  const u0=(0-tr.x)/k,u1=(W-tr.x)/k,v0=(0-tr.y)/k,v1=(H-tr.y)/k;
+  const x0=Math.max(0,Math.floor((u0-ox)/T)),x1=Math.min(n-1,Math.floor((u1-ox)/T)),y0=Math.max(0,Math.floor((v0-oy)/T)),y1=Math.min(n-1,Math.floor((v1-oy)/T));
+  const pad=.6/k;
+  for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const e=tileImg(z,x,y),u=ox+x*T,v=oy+y*T;
+    if(e.ok){ctx.drawImage(e.img,u,v,T+pad,T+pad);continue}
+    for(let up=1;up<=5&&z-up>=0;up++){const p=peekTile(z-up,x>>up,y>>up);if(p&&p.ok){const f=256/2**up;ctx.drawImage(p.img,(x-((x>>up)<<up))*f,(y-((y>>up)<<up))*f,f,f,u,v,T+pad,T+pad);break}}}
+  $('attr').innerHTML='<span>'+B.attr+'</span>'}
+function setBase(b){if(b===BASE)return;const wasM=proj===PROJ_MERC;BASE=b;document.querySelectorAll('#xlayers button').forEach(x=>x.classList.toggle('on',x.dataset.b===b));document.body.classList.toggle('tiled',b!=='scheme');syncProj(wasM);draw()}
+function syncProj(){const want=useTiles()?PROJ_MERC:PROJ_CONIC;if(want===proj)return;
+  // keep the same place in the middle of the screen at about the same scale
+  const c=proj.invert([(W/2-tr.x)/tr.k,(H/2-tr.y)/tr.k]),a0=proj(c),b0=proj([c[0]+.05,c[1]]),s0=Math.hypot(b0[0]-a0[0],b0[1]-a0[1]);
+  reproject(want);const a1=proj(c),b1=proj([c[0]+.05,c[1]]),s1=Math.hypot(b1[0]-a1[0],b1[1]-a1[1]),k=tr.k*s0/s1;
+  d3.select(cv).call(zoom.transform,d3.zoomIdentity.translate(W/2-a1[0]*k,H/2-a1[1]*k).scale(k))}
 
 // state
 let t=0,playing=false,speed=1,last=null,follow=true,tr=d3.zoomIdentity;
@@ -493,13 +538,14 @@ function draw(){
   const k=tr.k;ctx.setTransform(DPR,0,0,DPR,0,0);ctx.fillStyle=TH.bg;ctx.fillRect(0,0,W,H);
   ctx.setTransform(DPR*k,0,0,DPR*k,DPR*tr.x,DPR*tr.y);ctx.lineJoin='round';ctx.lineCap='round';
   ctx.fillStyle=TH.sea;ctx.fillRect(-5000,-5000,12000,12000);
+  const tiled=useTiles()&&proj===PROJ_MERC;if(tiled)drawTiles(k);else{
   countries.forEach(c=>{const v=c.n==='Kazakhstan'||c.n==='Kyrgyzstan';ctx.fillStyle=v?TH.land:TH.land2;ctx.fill(c.p)});
   ctx.fillStyle=TH.lake;ctx.fill(lakes,'evenodd');ctx.strokeStyle=TH.lakeLine;ctx.lineWidth=.8/k;ctx.stroke(lakes);
   ctx.strokeStyle=TH.border2;ctx.lineWidth=.8/k;ctx.setLineDash([4/k,3/k]);countries.forEach(c=>{if(c.n!=='Kazakhstan'&&c.n!=='Kyrgyzstan')ctx.stroke(c.p)});ctx.setLineDash([]);
   ctx.strokeStyle=TH.border;ctx.lineWidth=1.1/k;countries.forEach(c=>{if(c.n==='Kazakhstan'||c.n==='Kyrgyzstan')ctx.stroke(c.p)});
   ctx.textAlign='center';ctx.textBaseline='middle';
   LBL.forEach(([s,p,f])=>{ctx.font=`700 ${f/k}px Inter,"PT Sans"`;ctx.fillStyle=TH.country;spaced(s,p[0],p[1],f*.32/k)});
-  ctx.font=`italic 500 ${11.5/k}px Inter,"PT Sans"`;WATER.forEach(([s,p])=>halo(s,p[0],p[1],k,TH.water));
+  ctx.font=`italic 500 ${11.5/k}px Inter,"PT Sans"`;WATER.forEach(([s,p])=>halo(s,p[0],p[1],k,TH.water));}
   const di=curDay(),d=days[di],done=t>=TT;let head=null,hs=null;
   // travelled segments
   const drawSeg=(s,cur,partial)=>{
@@ -614,7 +660,7 @@ const shortDate=iso=>{const[y,m,d]=iso.split('-').map(Number);return `${d} ${MON
 $('xday').innerHTML='<option value="">Барлық күн</option>'+days.map(d=>`<option value="${d.n}">${d.n}-күн · ${shortDate(d.date)}</option>`).join('');
 function setMode(m){MODE=m;document.body.classList.toggle('explore',m==='map');$('mStory').classList.toggle('on',m!=='map');$('mMap').classList.toggle('on',m==='map');
   if(m==='map'){setPlaying(false);hideTip();t=TT;endDismissed=true;setFollow(false)}else{XSEL=null;shown=-1}
-  layout();updateUI();draw()}
+  document.body.classList.toggle('tiled',m==='map'&&BASE!=='scheme');syncProj();layout();updateUI();draw()}
 function fitAll(){const g=fitT(ALLBB,.06,50);d3.select(cv).call(zoom.transform,d3.zoomIdentity.translate(g.x,g.y).scale(g.k))}
 function xItems(){const q=XQ.trim().toLowerCase();return ALLP.filter(({p,d})=>XCAT.has(p.cat)&&(!XDAY||d.n==XDAY)&&(!q||(p.name+' '+(p.summ||'')+' '+(p.note||'')).toLowerCase().includes(q)))}
 function xRender(){XSEL=null;const items=xItems();const cnt={};ALLP.forEach(({p})=>cnt[p.cat]=(cnt[p.cat]||0)+1);
@@ -687,7 +733,7 @@ function thumbSVG(){const b=ALLBB,w=b[1][0]-b[0][0],h=b[1][1]-b[0][1],pad=w*.08;
   const cs=countries.length?'':'';
   return `<svg viewBox="${(b[0][0]-pad).toFixed(1)} ${(b[0][1]-pad).toFixed(1)} ${(w+2*pad).toFixed(1)} ${(h+2*pad).toFixed(1)}" preserveAspectRatio="xMidYMid meet">${pts.map(p=>`<polyline points="${p}" fill="none" stroke="${TH.carGlow}" stroke-width="${(w/90).toFixed(1)}" stroke-linejoin="round" stroke-linecap="round"/><polyline points="${p}" fill="none" stroke="${TH.car}" stroke-width="${(w/260).toFixed(1)}" stroke-linejoin="round" stroke-linecap="round"/>`).join('')}</svg>`}
 function emptySVG(){return `<svg viewBox="0 0 300 170"><g fill="none" stroke="${TH.border2}" stroke-width="2" stroke-dasharray="5 6" stroke-linecap="round"><path d="M40 120 C90 60 140 140 190 80 S260 60 270 50"/></g><circle cx="40" cy="120" r="5" fill="${TH.border}"/><circle cx="270" cy="50" r="5" fill="${TH.border}"/></svg>`}
-function showPage(html){document.body.classList.add('paged');$('page').innerHTML=html;$('page').scrollTop=0}
+function showPage(html){if(proj!==PROJ_CONIC)reproject(PROJ_CONIC);document.body.classList.add('paged');$('page').innerHTML=html;$('page').scrollTop=0}
 function home(){document.title='Сапар күнделігі — маршруттар, нысандар, күнделік';
   showPage(`<div class="wrap">${thmBtn('pthm')}<div class="brand">Сапар күнделігі</div><h1>Жолда көргенім,<br>картада жазылғаны</h1><p class="lead">Әр сапардың маршруты, барған нысандары мен жол күнделігі. Сапарды анимация түрінде көріп, нысандарды картадан қарап, маршрутты өз навигаторыңызға жүктеп ала аласыз.</p>
   <div class="trips">${TRIPS.map(x=>`<a class="trip card${x.ready?'':' soon'}" href="#/${x.id}"><span class="th">${x.ready?thumbSVG():emptySVG()}</span><div class="bd"><h2>${x.t} <span>${x.y}</span></h2><div class="where">${x.where}</div>${x.ready?`<div class="nums">${x.nums.map(n=>`<div><b>${n[0]}</b><span>${n[1]}</span></div>`).join('')}</div><div class="acts"><span class="pri">Анимация</span><span data-go="#/${x.id}/map">Карта мен маршрут</span></div>`:'<span class="badge">Дайындалуда</span>'}</div></a>`).join('')}</div>
@@ -743,6 +789,7 @@ function route(){document.body.classList.remove('reading');const h=location.hash
   if(m=h.match(/^#(?:\/kz2026\/day\/|day-)(\d+)$/)){const i=Math.min(44,Math.max(1,+m[1]))-1;t=days[i].t0+1e-6;endDismissed=true;setFollow(true);updateUI();const g=camTarget();d3.select(cv).call(zoom.transform,d3.zoomIdentity.translate(g.x,g.y).scale(g.k));draw();booted=true;return}
   if(!booted||t>=TT){t=0;endDismissed=false;fitAll()}
   booted=true;updateUI();draw()}
+document.querySelectorAll('#xlayers button').forEach(b=>b.onclick=()=>setBase(b.dataset.b));
 $('goBack').insertAdjacentHTML('afterend',thmBtn('ib'));$('bkToc').insertAdjacentHTML('afterend',thmBtn());
 addEventListener('hashchange',route);
 route();document.fonts&&document.fonts.ready.then(draw);
