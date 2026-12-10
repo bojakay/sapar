@@ -230,6 +230,16 @@ body.explore.tiled:not(.paged) #attr{display:block}
 @media (max-width:760px){#attr{bottom:auto;top:var(--pt,150px);right:8px;left:8px;max-width:none;white-space:normal;text-align:right;background:transparent}#attr span{background:rgba(255,255,255,.75);padding:1px 6px;border-radius:4px}}
 .navl button{padding:5px 6px;line-height:0}
 .thm svg{width:16px;height:16px;display:block}.thm .sun{display:none}:root[data-theme=dark] .thm .sun{display:block}:root[data-theme=dark] .thm .moon{display:none}
+.hero{position:relative;height:min(76vh,660px);min-height:440px;overflow:hidden;background:#6fa1d6}
+.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 15%}
+.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,28,55,.30) 0,rgba(8,28,55,0) 60%),linear-gradient(180deg,rgba(8,28,55,.22) 0,rgba(0,0,0,0) 55%,rgba(0,0,0,0) 72%,var(--bg) 100%)}
+.hero-in{position:relative;z-index:1;max-width:1040px;margin:0 auto;padding:92px 22px 0}
+.page .hero h1{color:#fff;font-size:68px;margin:0 0 14px;text-shadow:0 2px 22px rgba(0,25,55,.35)}
+.page .hero .lead{color:#fff;font-size:18.5px;max-width:600px;text-shadow:0 1px 12px rgba(0,25,55,.5)}
+.hero .pthm{background:rgba(255,255,255,.85);border-color:transparent;color:#1f2a24}
+.wrap.hw{position:relative;z-index:2;margin-top:-170px;padding-top:0}.hw .trips{margin-top:0}
+@media (max-width:760px){.hero{height:640px;min-height:0;background:linear-gradient(90deg,#78aee6,#5a90cc)}.hero-in{padding:64px 16px 0}.page .hero h1{font-size:40px}.page .hero .lead{font-size:16px}.wrap.hw{margin-top:-56px}
+  .hero-img{top:auto;height:50%;object-position:45% 100%;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 35%);mask-image:linear-gradient(180deg,transparent 0,#000 35%)}}
 .wrap{position:relative}.pthm{position:absolute;top:44px;right:22px;padding:7px 9px;line-height:0}@media (max-width:760px){.pthm{top:10px;padding:6px 8px}}
 .bk-top .thm{padding:6px 8px;line-height:0;flex:none}
 .ib{display:inline-flex;align-items:center;gap:5px}
@@ -735,8 +745,8 @@ function thumbSVG(){const b=ALLBB,w=b[1][0]-b[0][0],h=b[1][1]-b[0][1],pad=w*.08;
 function emptySVG(){return `<svg viewBox="0 0 300 170"><g fill="none" stroke="${TH.border2}" stroke-width="2" stroke-dasharray="5 6" stroke-linecap="round"><path d="M40 120 C90 60 140 140 190 80 S260 60 270 50"/></g><circle cx="40" cy="120" r="5" fill="${TH.border}"/><circle cx="270" cy="50" r="5" fill="${TH.border}"/></svg>`}
 function showPage(html){if(proj!==PROJ_CONIC)reproject(PROJ_CONIC);document.body.classList.add('paged');$('page').innerHTML=html;$('page').scrollTop=0}
 function home(){document.title='Мен көрген әлем — сапарлар, карталар, күнделік';
-  showPage(`<div class="wrap">${thmBtn('pthm')}<h1>Мен көрген әлем</h1><p class="lead">Асудан ашылған көрініс, көне мазардың тыныштығы, жол бойындағы ауыл мен бейтаныс адамның жылы сөзі. Әр сапардың өз оқиғасы бар, мұнда соның бәрімен бөлісемін.</p>
-  <div class="trips">${TRIPS.map(x=>`<a class="trip card${x.ready?'':' soon'}" href="#/${x.id}"><span class="th">${x.ready?thumbSVG():emptySVG()}</span><div class="bd"><h2>${x.t} <span>${x.y}</span></h2><div class="where">${x.where}</div>${x.ready?`<div class="nums">${x.nums.map(n=>`<div><b>${n[0]}</b><span>${n[1]}</span></div>`).join('')}</div><div class="acts"><span class="pri">Анимация</span><span data-go="#/${x.id}/map">Карта мен маршрут</span></div>`:'<span class="badge">Дайындалуда</span>'}</div></a>`).join('')}</div>
+  showPage(`<header class="hero"><img class="hero-img" src="assets/hero-2000.jpg" srcset="assets/hero-1100.jpg 1100w, assets/hero-2000.jpg 2000w" sizes="100vw" alt="Қарлы таулар мен көк аспан"><div class="hero-in">${thmBtn('pthm')}<h1>Мен көрген әлем</h1><p class="lead">Асудан ашылған көрініс, көне мазардың тыныштығы, жол бойындағы ауыл мен бейтаныс адамның жылы сөзі. Әр сапардың өз оқиғасы бар, мұнда соның бәрімен бөлісемін.</p></div></header>
+  <div class="wrap hw"><div class="trips">${TRIPS.map(x=>`<a class="trip card${x.ready?'':' soon'}" href="#/${x.id}"><span class="th">${x.ready?thumbSVG():emptySVG()}</span><div class="bd"><h2>${x.t} <span>${x.y}</span></h2><div class="where">${x.where}</div>${x.ready?`<div class="nums">${x.nums.map(n=>`<div><b>${n[0]}</b><span>${n[1]}</span></div>`).join('')}</div><div class="acts"><span class="pri">Анимация</span><span data-go="#/${x.id}/map">Карта мен маршрут</span></div>`:'<span class="badge">Дайындалуда</span>'}</div></a>`).join('')}</div>
   <div class="feat"><div><b>Анимация</b>Сапар күн-күнімен, көлік жүрген жолмен көрсетіледі.</div><div><b>Карта</b>Барлық нысан бір картада: түрі мен күні бойынша сүзіп, кез келгенін үлкейтіп қарауға болады.</div><div><b>Күнделік</b>Әр нысан туралы жолда жазылған жазба.</div><div><b>Жүктеп алу</b>Маршрут GPX пен KML форматында, нысандар тізімі CSV форматында.</div></div>
   <div class="foot">Маршруттар нақты жүрілген жол бойынша салынған. Негізгі карта: Natural Earth.</div></div>`);
   $('page').querySelectorAll('[data-go]').forEach(e=>e.onclick=ev=>{ev.preventDefault();ev.stopPropagation();location.hash=e.dataset.go})}
