@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&family=Montserrat:wght@400;500;600;700;800&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <script>{const m=location.search.match(/[?&]theme=(\w+)/);let v=null;try{v=localStorage.getItem('sapar-theme')}catch(e){}const sys=()=>matchMedia('(prefers-color-scheme: dark)').matches?'dark':'novi';document.documentElement.dataset.theme=m?m[1]:(v==='dark'||v==='novi'?v:sys());if(!m&&!v)matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{try{if(localStorage.getItem('sapar-theme'))return}catch(e){}if(window.applyTheme)applyTheme(sys())})}</script>
-<script>{const m=location.search.match(/[?&]lang=(kk|ru|en)\b/);let v=null;try{v=localStorage.getItem('sapar-lang')}catch(e){}document.documentElement.lang=m?m[1]:(v==='ru'||v==='en'||v==='kk'?v:'kk')}</script>
+<script>window.LANG_ON=false;/* орысша/ағылшынша мазмұн аударылғанда true */{const m=location.search.match(/[?&]lang=(kk|ru|en)\b/);let v=null;try{if(window.LANG_ON)v=localStorage.getItem('sapar-lang')}catch(e){}document.documentElement.lang=m?m[1]:(v==='ru'||v==='en'||v==='kk'?v:'kk')}</script>
 <script>__D3__</script>
 <style>
 :root{--ink:#f1ede6;--ink2:#d7d1c7;--muted:#9fa8ad;--fg:255,255,255;--line:rgba(255,255,255,.12);--panel:rgba(14,18,22,.74);--shadow:rgba(0,0,0,.35);--car:#ffad3b;--car-rgb:255,173,59;--car-h:#ffc066;--oncar:#1a1206;--walk:#5ae0b6;--walk-rgb:90,224,182;--x4:#ffd36b;--x4-rgb:255,211,107;--tick-a:#ff8a2b;--tick-b:#ffc35a;--strong:#fff;--onink:#111;--opt:#151c22;--th:#0f161b;--page-bg:radial-gradient(1200px 600px at 20% -10%,#1d2a33 0,#0b1014 60%);--bg:#0b1014;--bk-bg:radial-gradient(1000px 700px at 50% 30%,#2a2219 0,#120e0a 70%);--bk-ink:#e9dfcc;--bk-muted:#cdbfa6;--bk-fg:255,255,255;--bk-opt:#2a2219}
@@ -484,7 +484,7 @@ const DAYANIM=n=>LANG==='ru'?`День ${n} в анимации`:LANG==='en'?`Da
 const plr=(n,f)=>{const a=n%10,b=n%100;return a===1&&b!==11?f[0]:a>=2&&a<=4&&(b<10||b>=20)?f[1]:f[2]};
 const NPL=n=>LANG==='ru'?`${n} ${plr(n,['объект','объекта','объектов'])}`:LANG==='en'?`${n} ${n===1?'place':'places'}`:`${n} нысан`;
 const LANGS=[['kk','ҚАЗ'],['ru','РУС'],['en','ENG']];
-const langSel=cls=>`<select class="lng ${cls||''}" onchange="setLang(this.value)" aria-label="${_t('Тіл')}" title="${_t('Тіл')}">${LANGS.map(([v,l])=>`<option value="${v}"${v===LANG?' selected':''}>${l}</option>`).join('')}</select>`;
+const langSel=cls=>`<select class="lng ${cls||''}" onchange="setLang(this.value)" aria-label="${_t('Тіл')}" title="${_t('Тіл')}">${LANGS.map(([v,l])=>{const off=!window.LANG_ON&&LANG==='kk'&&v!=='kk';return `<option value="${v}"${v===LANG?' selected':''}${off?' disabled':''}>${l}${off?' · жақында':''}</option>`}).join('')}</select>`;
 window.setLang=function(v){try{localStorage.setItem('sapar-lang',v)}catch(e){}const u=new URL(location.href);u.searchParams.delete('lang');history.replaceState(null,'',u);location.reload()};
 if(LANG!=='kk'){const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),ns=[];while(w.nextNode())ns.push(w.currentNode);
   ns.forEach(n=>{if(n.parentNode.nodeName==='SCRIPT')return;const v=n.nodeValue,k=v.trim();if(k&&L[k]!=null)n.nodeValue=v.replace(k,L[k])});
