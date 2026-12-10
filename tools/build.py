@@ -92,6 +92,8 @@ def main():
     for d in data['days']:
         open(os.path.join(fdir, f'day-{d["n"]:02d}.gpx'), 'w', encoding='utf-8').write(
             gpx([d], f'{name} · {d["n"]}-күн', name))
+    if os.path.isdir(os.path.join(ROOT, 'assets')):
+        shutil.copytree(os.path.join(ROOT, 'assets'), os.path.join(OUT, 'assets'))
     open(os.path.join(OUT, '.nojekyll'), 'w').close()
     print('site/ дайын:', len(os.listdir(fdir)), 'файл')
 
