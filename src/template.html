@@ -230,20 +230,16 @@ body.explore.tiled:not(.paged) #attr{display:block}
 @media (max-width:760px){#attr{bottom:auto;top:var(--pt,150px);right:8px;left:8px;max-width:none;white-space:normal;text-align:right;background:transparent}#attr span{background:rgba(255,255,255,.75);padding:1px 6px;border-radius:4px}}
 .navl button{padding:5px 6px;line-height:0}
 .thm svg{width:16px;height:16px;display:block}.thm .sun{display:none}:root[data-theme=dark] .thm .sun{display:block}:root[data-theme=dark] .thm .moon{display:none}
-.hero{position:relative;height:100vh;height:100svh;min-height:520px;overflow:hidden;background:#5d7d9c}
-.hero-v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.hero{position:relative;height:58vh;min-height:440px;max-height:640px;overflow:hidden;background:#5d7d9c}
+.hero-v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 78%}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,22,36,.18) 0,rgba(10,22,36,0) 30%,rgba(10,22,36,.15) 55%,rgba(10,22,36,.66) 100%)}
-.hero-in{position:absolute;z-index:1;left:0;right:0;bottom:0;max-width:1040px;margin:0 auto;padding:0 22px 9vh}
-.page .hero h1{font-family:Montserrat,sans-serif;color:#fff;font-size:clamp(44px,7.4vw,92px);line-height:1;letter-spacing:-2px;margin:0 0 18px;text-shadow:0 2px 24px rgba(0,0,0,.25)}
+.hero-in{position:absolute;z-index:1;left:0;right:0;bottom:0;padding:0 clamp(22px,4vw,64px) 48px}
+.page .hero h1{font-family:Montserrat,sans-serif;color:#fff;font-size:clamp(30px,4.9vw,61px);line-height:1.05;letter-spacing:-1px;margin:0 0 14px;text-shadow:0 2px 24px rgba(0,0,0,.25)}
 .page .hero h1 em{font-style:normal;color:#ffad3b}
 .page .hero .lead{color:rgba(255,255,255,.93);font-size:clamp(16px,1.6vw,19px);max-width:620px;text-shadow:0 1px 10px rgba(0,0,0,.35)}
 .hero .pthm{z-index:2;background:rgba(255,255,255,.88);color:#1d2a36;border-color:transparent}
 .wrap.hw{padding-top:40px}
-:root .page .hero-down,:root .page .hero-down:hover{box-shadow:none;background:none;border:0;color:#fff}
-.page .hero-down{position:absolute;z-index:2;left:50%;bottom:14px;transform:translateX(-50%);background:none;border:0;color:#fff;padding:8px;opacity:.85;animation:hdn 2.2s ease-in-out infinite}
-@keyframes hdn{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,6px)}}
-@media (prefers-reduced-motion:reduce){.page .hero-down{animation:none}}
-@media (max-width:760px){.hero-in{padding:0 18px 76px}.page .hero h1{letter-spacing:-1px;margin-bottom:12px}}
+@media (max-width:760px){.hero{height:62vh;min-height:470px}.hero-in{padding:0 18px 30px}.page .hero h1{letter-spacing:-.5px;margin-bottom:10px}}
 .wrap{position:relative}.pthm{position:absolute;top:44px;right:22px;padding:7px 9px;line-height:0}@media (max-width:760px){.pthm{top:10px;padding:6px 8px}}
 .bk-top .thm{padding:6px 8px;line-height:0;flex:none}
 .ib{display:inline-flex;align-items:center;gap:5px}
@@ -750,7 +746,7 @@ function emptySVG(){return `<svg viewBox="0 0 300 170"><g fill="none" stroke="${
 function showPage(html){if(proj!==PROJ_CONIC)reproject(PROJ_CONIC);document.body.classList.add('paged');$('page').innerHTML=html;$('page').scrollTop=0}
 function home(){document.title='Мен көрген әлем — сапарлар, карталар, күнделік';
   const port=innerHeight>innerWidth,still=matchMedia('(prefers-reduced-motion: reduce)').matches,hv=port?'phone':'desk';
-  showPage(`<header class="hero"><video class="hero-v" muted loop playsinline autoplay preload="auto" poster="assets/hero-${hv}.jpg"${still?'':` src="assets/hero-${hv}.mp4"`}></video>${thmBtn('pthm')}<div class="hero-in"><h1>Мен көрген <em>әлем</em></h1><p class="lead">Асудан ашылған көрініс, көне мазардың тыныштығы, жол бойындағы ауыл мен бейтаныс адамның жылы сөзі. Әр сапардың өз оқиғасы бар, мұнда соның бәрімен бөлісемін.</p></div><button class="hero-down" aria-label="Төмен" onclick="document.querySelector('.hw').scrollIntoView({behavior:'smooth'})"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button></header>
+  showPage(`<header class="hero"><video class="hero-v" muted loop playsinline autoplay preload="auto" poster="assets/hero-${hv}.jpg"${still?'':` src="assets/hero-${hv}.mp4"`}></video>${thmBtn('pthm')}<div class="hero-in"><h1>Мен көрген <em>әлем</em></h1><p class="lead">Асудан ашылған көрініс, көне мазардың тыныштығы, жол бойындағы ауыл мен бейтаныс адамның жылы сөзі. Әр сапардың өз оқиғасы бар, мұнда соның бәрімен бөлісемін.</p></div></header>
   <div class="wrap hw"><div class="trips">${TRIPS.map(x=>`<a class="trip card${x.ready?'':' soon'}" href="#/${x.id}"><span class="th">${x.ready?thumbSVG():emptySVG()}</span><div class="bd"><h2>${x.t} <span>${x.y}</span></h2><div class="where">${x.where}</div>${x.ready?`<div class="nums">${x.nums.map(n=>`<div><b>${n[0]}</b><span>${n[1]}</span></div>`).join('')}</div><div class="acts"><span class="pri">Анимация</span><span data-go="#/${x.id}/map">Карта мен маршрут</span></div>`:'<span class="badge">Дайындалуда</span>'}</div></a>`).join('')}</div>
   <div class="feat"><div><b>Анимация</b>Сапар күн-күнімен, көлік жүрген жолмен көрсетіледі.</div><div><b>Карта</b>Барлық нысан бір картада: түрі мен күні бойынша сүзіп, кез келгенін үлкейтіп қарауға болады.</div><div><b>Күнделік</b>Әр нысан туралы жолда жазылған жазба.</div><div><b>Жүктеп алу</b>Маршрут GPX пен KML форматында, нысандар тізімі CSV форматында.</div></div>
   <div class="foot">Маршруттар нақты жүрілген жол бойынша салынған. Негізгі карта: Natural Earth.</div></div>`);
