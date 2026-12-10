@@ -1,0 +1,1528 @@
+{
+ "ru": {
+  "places": {
+   "2": {
+    "name": "Уральск – Аральск",
+    "summ": "Первый день пути: 15 часов дороги от Уральска до Аральска.",
+    "label": "Уральск"
+   },
+   "2001": {
+    "name": "Аральск",
+    "summ": "Первая остановка: гостеприимный дом в Аральске.",
+    "label": "Аральск"
+   },
+   "3": {
+    "name": "Аральск – Тараз",
+    "summ": "Из Аральска в Тараз: поспали на топчане в придорожном кафе, заехали на городище Сауран.",
+    "label": "Тараз"
+   },
+   "4": {
+    "name": "Городище Костобе",
+    "summ": "Объекты ЮНЕСКО под Таразом: Костобе, Акыртас, Кулан. Ночью через Тоо-Ашуу добрались до Токтогула."
+   },
+   "5": {
+    "name": "Городище Акыртас"
+   },
+   "6": {
+    "name": "Городище Кулан"
+   },
+   "7": {
+    "name": "Граница"
+   },
+   "8": {
+    "name": "Перевал Тоо-Ашуу"
+   },
+   "9": {
+    "name": "Токтогул"
+   },
+   "10": {
+    "name": "Токтогульское водохранилище",
+    "summ": "Токтогульское водохранилище, ореховый лес Арсланбоб и старая перевальная дорога на Ош."
+   },
+   "11": {
+    "name": "Ореховый лес Арсланбоб"
+   },
+   "12": {
+    "name": "Ош"
+   },
+   "13": {
+    "name": "Сулайман-Тоо",
+    "summ": "Ош: Сулайман-Тоо, музей в пещере и мечеть XV века."
+   },
+   "14": {
+    "name": "Узгенский археолого-архитектурный музейный комплекс",
+    "summ": "Узген: минарет и три мавзолея эпохи Караханидов. Комплекс как энциклопедия архитектуры."
+   },
+   "15": {
+    "name": "Бишкек",
+    "summ": "По новой дороге с камнепадами и через тоннель ночью добрались до Бишкека."
+   },
+   "16": {
+    "name": "Национальный парк Ала-Арча",
+    "summ": "Национальный парк Ала-Арча: подвесной мост, арчовый лес и водопад."
+   },
+   "17": {
+    "name": "Небесный мост",
+    "summ": "Небесный мост: подвесной мост над 90-метровой скалой."
+   },
+   "18": {
+    "name": "Парк Панфилова",
+    "summ": "Бишкек в день саммита: перекрытые улицы, закрытые музеи и полиция."
+   },
+   "19": {
+    "name": "Белый дом"
+   },
+   "20": {
+    "name": "Дубовый парк"
+   },
+   "21": {
+    "name": "Театр оперы и балета"
+   },
+   "22": {
+    "name": "Площадь Победы"
+   },
+   "23": {
+    "name": "Часовая башня"
+   },
+   "24": {
+    "name": "Площадь Ала-Тоо"
+   },
+   "25": {
+    "name": "Древний город Суяб",
+    "summ": "Городище Суяб (Ак-Бешим) из списка ЮНЕСКО."
+   },
+   "26": {
+    "name": "Башня Бурана",
+    "summ": "Башня Бурана в Баласагуне и музей балбалов под открытым небом."
+   },
+   "27": {
+    "name": "Караван-сарай Таш-Рабат",
+    "summ": "Таш-Рабат: средневековый караван-сарай в горах Тянь-Шаня."
+   },
+   "28": {
+    "name": "Ат-Баши",
+    "summ": "Ат-Баши: коттедж у подножия гор и кыргызское блюдо «гульчатай»."
+   },
+   "29": {
+    "name": "Чолпон-Ата",
+    "summ": "Ипподром Чолпон-Аты и арена кок-бору: финал по борьбе на конях между казахами и кыргызами."
+   },
+   "30": {
+    "name": "Урочище Кырчын",
+    "summ": "Городок Игр кочевников в урочище Кырчын: тридцать тысяч человек, давка и ночная дорога пешком."
+   },
+   "31": {
+    "name": "Дунганская мечеть",
+    "summ": "Деревянная мечеть в Караколе, построенная дунганами."
+   },
+   "32": {
+    "name": "Свято-Троицкий собор",
+    "summ": "Свято-Троицкий собор в Караколе."
+   },
+   "33": {
+    "name": "Ущелье Джети-Огуз",
+    "summ": "Ущелье Джети-Огуз: одно из самых известных природных мест Кыргызстана."
+   },
+   "34": {
+    "name": "Ак-Суу",
+    "summ": "Село Ак-Суу: начало пешего пути на Алтын-Арашан."
+   },
+   "35": {
+    "name": "Алтын-Арашан",
+    "summ": "Алтын-Арашан: 15 км пешком, дождь, ночёвка в юрте и спуск на УАЗике."
+   },
+   "36": {
+    "name": "Всемирные игры кочевников",
+    "summ": "Ипподром Чолпон-Аты: топ-байге, жорга и аламан, выигранный казахскими скакунами."
+   },
+   "37": {
+    "name": "Иссык-Куль",
+    "summ": "Берег Иссык-Куля и вечерние пробки в Чолпон-Ате."
+   },
+   "38": {
+    "name": "Петроглифы",
+    "summ": "Музей петроглифов под открытым небом в Чолпон-Ате."
+   },
+   "39": {
+    "name": "Всемирные игры кочевников",
+    "summ": "Матч за бронзу по кокпару и кок-бору, грэпплинг и музей Курманжан Датки."
+   },
+   "40": {
+    "name": "Рыбный двор",
+    "summ": "Форель на углях: незабываемый ужин на берегу Иссык-Куля."
+   },
+   "41": {
+    "name": "Всемирные игры кочевников",
+    "summ": "Финал по кокпару и кок-бору: самый напряжённый день между Казахстаном и Кыргызстаном."
+   },
+   "42": {
+    "name": "Ущелье Конорчек",
+    "summ": "Красное каменное ущелье Конорчек."
+   },
+   "43": {
+    "name": "Бишкек",
+    "summ": "Встреча с другом в Бишкеке."
+   },
+   "44": {
+    "name": "Пункт пропуска Кордай",
+    "summ": "Возвращение на родину через Кордай и степь до самого горизонта."
+   },
+   "45": {
+    "name": "Тамгалы",
+    "summ": "Тамгалы: жемчужина петроглифов Казахстана."
+   },
+   "46": {
+    "name": "Место Анракайской битвы",
+    "summ": "Анракайская степь, где прошла одна из трёх больших битв, принёсших победу над джунгарами."
+   },
+   "47": {
+    "name": "Алматы",
+    "summ": "Вечером добрались до Алматы."
+   },
+   "48": {
+    "name": "Музей жертв политических репрессий, Жаналык",
+    "summ": "Музей жертв политических репрессий в селе Жаналык."
+   },
+   "49": {
+    "name": "Чёрный каньон",
+    "summ": "Чёрный каньон и Кольсайские озёра."
+   },
+   "50": {
+    "name": "Кольсайские озёра"
+   },
+   "51": {
+    "name": "Чарынский каньон",
+    "summ": "Чарынский каньон: моё любимое место в Казахстане."
+   },
+   "52": {
+    "name": "Горячие источники Шонжы (Чунджа)",
+    "summ": "Горячие источники Шонжы: в воде до полуночи."
+   },
+   "53": {
+    "name": "Жаркентская тюрьма",
+    "summ": "Деревянный остов тюрьмы времён репрессий в Жаркенте."
+   },
+   "54": {
+    "name": "Жаркентская мечеть",
+    "summ": "Жаркентская мечеть и выставочный зал имени Кастеева."
+   },
+   "55": {
+    "name": "Басши, Алтын-Эмель",
+    "summ": "Национальный парк Алтын-Эмель, село Басши."
+   },
+   "56": {
+    "name": "Ошактас",
+    "summ": "Ошактас: древнее святилище или очаг войска Чингисхана?"
+   },
+   "57": {
+    "name": "Родник Шокана",
+    "summ": "Родник Шокана: в этот раз родник мы так и не нашли."
+   },
+   "58": {
+    "name": "Поющий бархан",
+    "summ": "Поющий бархан Айгайкум."
+   },
+   "59": {
+    "name": "Мавзолей Жаймак батыра",
+    "summ": "Мавзолей Жаймак батыра у подножия Джунгарского Алатау."
+   },
+   "60": {
+    "name": "Могила Шокана Валиханова",
+    "summ": "Могила Шокана Валиханова."
+   },
+   "61": {
+    "name": "Музей Шокана Валиханова",
+    "summ": "Музей Шокана в Шанханае."
+   },
+   "62": {
+    "name": "Водопад Шумек, река Коксу",
+    "summ": "Водопад Шумек мы не нашли, зато познакомились с рекой Коксу."
+   },
+   "63": {
+    "name": "Талдыкорган",
+    "summ": "Талдыкорган: без ночёвки, сразу на Алаколь."
+   },
+   "64": {
+    "name": "Алаколь, Коктума",
+    "summ": "Коктума после закрытия сезона."
+   },
+   "65": {
+    "name": "Мавзолей Козы Корпеш — Баян сулу",
+    "summ": "Утреннее купание в Алаколе, дорога на Аягоз и мавзолей Козы Корпеш – Баян сулу."
+   },
+   "66": {
+    "name": "Зайсан",
+    "summ": "Вдоль Тарбагатая в Зайсан: откуда взялось название села Кызылкесик."
+   },
+   "67": {
+    "name": "Мыс Шекельмес",
+    "summ": "Шекельмес: разноцветное ущелье на берегу Зайсана."
+   },
+   "68": {
+    "name": "Киин-Кериш",
+    "summ": "Киин-Кериш: красное ущелье, словно на другой планете."
+   },
+   "69": {
+    "name": "Урунхайка",
+    "summ": "Урунхайка и Маркаколь: самое красивое горное озеро и рыба ускуч."
+   },
+   "70": {
+    "name": "Берель",
+    "summ": "Операция по спасению дрона, застрявшего на сосне, и дорога в Берель."
+   },
+   "71": {
+    "name": "Рахмановские ключи",
+    "summ": "Рахмановские ключи и водопад, золотая осень."
+   },
+   "72": {
+    "name": "Рахмановский водопад"
+   },
+   "73": {
+    "name": "Берельские курганы",
+    "summ": "Берельские курганы: находки, сохранившиеся подо льдом."
+   },
+   "74": {
+    "name": "Усть-Каменогорск",
+    "summ": "Через перевал у алтайского села в Усть-Каменогорск."
+   },
+   "75": {
+    "name": "Прогулка по Усть-Каменогорску",
+    "summ": "Усть-Каменогорск: трамваи и течение Иртыша."
+   },
+   "76": {
+    "name": "Акбаур",
+    "summ": "Акбаур: «обсерватория» каменного века и стоянки саков."
+   },
+   "77": {
+    "name": "Семей",
+    "summ": "Семей: музей Абая и ночной мост."
+   },
+   "78": {
+    "name": "Музей Абая"
+   },
+   "79": {
+    "name": "Акшокы, пантеон Кунанбая",
+    "summ": "Некрополь и музей Кунанбая в Акшокы."
+   },
+   "80": {
+    "name": "Пещера Енлик-Кебек",
+    "summ": "Пещера Уйтас, где укрывались Енлик и Кебек."
+   },
+   "81": {
+    "name": "Мемориальный комплекс Абая и Шакарима",
+    "summ": "Жидебай: музей Абая и комплекс Абая – Шакарима."
+   },
+   "82": {
+    "name": "Мавзолей Енлик-Кебек",
+    "summ": "Мавзолей Енлик – Кебек у дороги."
+   },
+   "83": {
+    "name": "Музей Алаш-Орды",
+    "summ": "Музей Алаш-Орды в Семее."
+   },
+   "84": {
+    "name": "Одноминаретная каменная мечеть",
+    "summ": "Каменные и деревянные мечети старой части Семея."
+   },
+   "85": {
+    "name": "Двухминаретная каменная мечеть"
+   },
+   "87": {
+    "name": "Павлодар",
+    "summ": "Семей – Павлодар: случай на заправке и Кереку."
+   },
+   "88": {
+    "name": "Благовещенский собор",
+    "summ": "Павлодар: мечеть Машхур Жусупа, старый город и набережная Иртыша."
+   },
+   "89": {
+    "name": "Мечеть Машхур Жусупа"
+   },
+   "90": {
+    "name": "Мечеть Акмешит"
+   },
+   "91": {
+    "name": "Театр имени Чехова"
+   },
+   "92": {
+    "name": "Набережная"
+   },
+   "93": {
+    "name": "Баянаул",
+    "summ": "Баянаул: озеро Торайгыр, пещера Коныр-Аулие и Жасыбай."
+   },
+   "94": {
+    "name": "Кемпиртас"
+   },
+   "95": {
+    "name": "Могила Торайгырова"
+   },
+   "96": {
+    "name": "Пещера Коныр-Аулие"
+   },
+   "97": {
+    "name": "Мавзолей Машхур Жусупа",
+    "summ": "Ночёвка у мавзолея Машхур Жусупа."
+   },
+   "98": {
+    "name": "Мавзолей Жаяу Мусы",
+    "summ": "Мавзолей Жаяу Мусы, одиноко стоящий в голой степи."
+   },
+   "99": {
+    "name": "Мавзолей Бухар-жырау",
+    "summ": "Белоснежный мавзолей Бухар-жырау посреди выжженной степи."
+   },
+   "100": {
+    "name": "Пантеон Шормановых"
+   },
+   "101": {
+    "name": "Каркаралинск",
+    "summ": "Каркаралинск и мечеть, построенная Кунанбаем."
+   },
+   "102": {
+    "name": "Мечеть Кунанбая"
+   },
+   "103": {
+    "name": "Шайтанколь",
+    "summ": "Шайтанколь: маленькое озерцо высоко в горах."
+   },
+   "104": {
+    "name": "Темиртау",
+    "summ": "Ремонт колеса в Темиртау: «Теперь скажи всё это на русском»."
+   },
+   "105": {
+    "name": "Бурабай",
+    "summ": "Ночью добрались до Бурабая: секрет дешёвой гостиницы."
+   },
+   "106": {
+    "name": "Могила Биржан-сала",
+    "summ": "Могила Биржан-сала."
+   },
+   "107": {
+    "name": "Ботайская культура",
+    "summ": "Реконструкция поселения ботайской культуры в Бурабае."
+   },
+   "108": {
+    "name": "Кокшетау",
+    "summ": "Комплекс Карасай – Агынтай, усадьба и мавзолей Айганым и ночной мавзолей Акан-сери."
+   },
+   "109": {
+    "name": "Комплекс Карасай — Агынтай"
+   },
+   "110": {
+    "name": "Усадьба Айганым"
+   },
+   "111": {
+    "name": "Мавзолей Айганым"
+   },
+   "112": {
+    "name": "Мавзолей Акан-сери"
+   },
+   "113": {
+    "name": "Петропавловск"
+   },
+   "114": {
+    "name": "Областной краеведческий музей",
+    "summ": "Петропавловск: здания XIX–XX веков, резиденция Абылая."
+   },
+   "116": {
+    "name": "Памятник Абаю и Пушкину"
+   },
+   "117": {
+    "name": "Улица Независимости"
+   },
+   "118": {
+    "name": "Резиденция Абылай хана"
+   },
+   "119": {
+    "name": "Областной драматический театр"
+   },
+   "120": {
+    "name": "Театр имени Сабита Муканова"
+   },
+   "121": {
+    "name": "Костанай",
+    "summ": "Из Петропавловска в Костанай: сила одного «Ас болсын!»."
+   },
+   "122": {
+    "name": "Музей Ибрая Алтынсарина",
+    "summ": "Музей и мавзолей Ибрая Алтынсарина в Костанае."
+   },
+   "123": {
+    "name": "Мавзолей Ибрая Алтынсарина"
+   },
+   "124": {
+    "name": "Уштогайский квадрат",
+    "summ": "Уштогайский квадрат: геоглиф, видимый только с высоты птичьего полёта."
+   },
+   "125": {
+    "name": "Мавзолей М. Дулатова",
+    "summ": "Мавзолей Миржакыпа Дулатова в селе Бидаик."
+   },
+   "126": {
+    "name": "Торгай",
+    "summ": "Ночью добрались до Торгая."
+   },
+   "127": {
+    "name": "Хан-Мола (мавзолей Абулхаир-хана)",
+    "summ": "Хан-Мола: мавзолей Абулхаира, сайгаки и жалюзи в пустом доме."
+   },
+   "128": {
+    "name": "Школа Ибрая Алтынсарина",
+    "summ": "Школа Ибрая в Торгае, музеи Шакшак Жанибека и Алаша."
+   },
+   "129": {
+    "name": "Музей Шакшак Жанибека"
+   },
+   "130": {
+    "name": "Музей Алаш-Орды"
+   },
+   "131": {
+    "name": "Комплекс «Таж-Торгай»",
+    "summ": "Комплекс «Таж-Торгай», мавзолеи Амангельды и Кейки батыра."
+   },
+   "132": {
+    "name": "Мавзолей Амангельды"
+   },
+   "133": {
+    "name": "Мавзолей Кейки батыра"
+   },
+   "134": {
+    "name": "Улытау"
+   },
+   "135": {
+    "name": "Ландшафт Улытау",
+    "summ": "Вершина Аулиетау в Улытау и целебный родник."
+   },
+   "136": {
+    "name": "Национальный парк Улытау"
+   },
+   "137": {
+    "name": "Городище Баскамыр",
+    "summ": "Городище Баскамыр и мавзолей Аяккамыр."
+   },
+   "138": {
+    "name": "Мавзолей Аяккамыр"
+   },
+   "139": {
+    "name": "Мавзолей Алаша-хана",
+    "summ": "Мавзолей Алаша-хана, мавзолей Джучи-хана и Домбаул."
+   },
+   "140": {
+    "name": "Некрополь Домбаул"
+   },
+   "141": {
+    "name": "Мавзолей Джучи-хана"
+   },
+   "142": {
+    "name": "Жезказган"
+   },
+   "143": {
+    "name": "Петроглифы Теректы-Аулие",
+    "summ": "Петроглифы комплекса Теректы-Аулие и мавзолей Жубан-ана."
+   },
+   "144": {
+    "name": "Мавзолей Жубан-ана"
+   },
+   "145": {
+    "name": "Караганда"
+   },
+   "146": {
+    "name": "Памятник «Где-где? В Караганде»",
+    "summ": "Караганда: памятник «Где-где? В Караганде» и улица Назарбаева."
+   },
+   "147": {
+    "name": "Театр имени С. Сейфуллина"
+   },
+   "148": {
+    "name": "Монумент «Шахтёрская слава»"
+   },
+   "149": {
+    "name": "Театр имени К. Станиславского"
+   },
+   "150": {
+    "name": "Карлаг",
+    "summ": "Музей Карлага: около 30 залов."
+   },
+   "151": {
+    "name": "Аксоран",
+    "summ": "Аксоран и ночной некрополь Бегазы – Дандыбай."
+   },
+   "152": {
+    "name": "Бегазы"
+   },
+   "153": {
+    "name": "Балхаш"
+   },
+   "154": {
+    "name": "Бектау-Ата",
+    "summ": "Бектау-Ата: цельная каменная гора без деревьев и самый дорогой чай."
+   },
+   "155": {
+    "name": "Тараз"
+   },
+   "156": {
+    "name": "Мечеть Наметбай",
+    "summ": "Древности Тараза: мечети Наметбай и Абдукадыр, Тектурмас, Древний Тараз, баня Кали Жуниса и Айша-биби."
+   },
+   "157": {
+    "name": "Мавзолей Тектурмас"
+   },
+   "158": {
+    "name": "Мечеть Абдукадыр"
+   },
+   "159": {
+    "name": "Древний Тараз"
+   },
+   "160": {
+    "name": "Баня Кали Жуниса"
+   },
+   "161": {
+    "name": "Мавзолей Айша-биби"
+   },
+   "162": {
+    "name": "Жабаглы",
+    "summ": "Каньон Аксу: встреча с медведем лицом к лицу."
+   },
+   "163": {
+    "name": "Кши-Каинды",
+    "summ": "Кши- и Улькен-Каинды: машина, чуть не перевернувшаяся."
+   },
+   "164": {
+    "name": "Улькен-Каинды"
+   },
+   "1641": {
+    "name": "Место, где машина чуть не перевернулась"
+   },
+   "165": {
+    "name": "Озеро Балыкты",
+    "summ": "Озеро Балыкты: кристально чистая вода и рыба из Красной книги."
+   },
+   "166": {
+    "name": "Храм Всех Святых",
+    "summ": "Ночной Сайрам: Ибрагим-ата, Карашаш-ана, Мир Али-баба, минарет Кызыр и Абдель-Азиз-баба."
+   },
+   "167": {
+    "name": "Ибрагим-ата"
+   },
+   "168": {
+    "name": "Мавзолей Карашаш-ана"
+   },
+   "169": {
+    "name": "Мир Али-баба"
+   },
+   "170": {
+    "name": "Минарет Кызыр"
+   },
+   "171": {
+    "name": "Мавзолей Абдель-Азиз-баба"
+   },
+   "172": {
+    "name": "Шымкент"
+   },
+   "173": {
+    "name": "Мавзолей Домалак-ана",
+    "summ": "Домалак-ана, пещера Акмечеть, Байдибек-ата и поиски Шоктаса."
+   },
+   "174": {
+    "name": "Пещера Акмечеть"
+   },
+   "175": {
+    "name": "Мавзолей Байдибек-ата"
+   },
+   "176": {
+    "name": "Петроглифы Шоктас"
+   },
+   "177": {
+    "name": "Шымкент"
+   },
+   "178": {
+    "name": "Парк Сарапхана",
+    "summ": "Парк Сарапхана и ущелье «Аватар» в Нурлантау."
+   },
+   "179": {
+    "name": "Турбат, Нурлантау"
+   },
+   "180": {
+    "name": "Ордабасы",
+    "summ": "Ордабасы: маленький, но замечательный музей."
+   },
+   "181": {
+    "name": "Мавзолей Арыстан-баба",
+    "summ": "Мавзолей Арыстан-баба и ночной Отрар."
+   },
+   "182": {
+    "name": "Отрар"
+   },
+   "183": {
+    "name": "Мавзолей Гаухар-ана",
+    "summ": "Ночной Туркестан и мавзолей Гаухар-ана."
+   },
+   "184": {
+    "name": "Туркестан"
+   },
+   "185": {
+    "name": "Мавзолей Ходжи Ахмеда Ясави",
+    "summ": "Мавзолей Ходжи Ахмеда Ясави, музей «Азрет-Султан» и театр «Аспан»."
+   },
+   "186": {
+    "name": "Центр «Великая степь»"
+   },
+   "187": {
+    "name": "Музей «Азрет-Султан»"
+   },
+   "188": {
+    "name": "Древнее городище Култобе"
+   },
+   "189": {
+    "name": "Театр «Аспан»"
+   },
+   "190": {
+    "name": "Каратауский заповедник",
+    "summ": "Дождливый Каратау: маршрут Хантаги и обрушившаяся скала."
+   },
+   "191": {
+    "name": "Мавзолей Баба-Тукти Шашты Азиза",
+    "summ": "Мавзолеи Баба-Тукти Шашты Азиза и Исхак-баба."
+   },
+   "192": {
+    "name": "Мавзолей Исхак-баба"
+   },
+   "193": {
+    "name": "Село Созак",
+    "summ": "Мавзолей Карабура в Созаке и Хакназар, до которого не доехали."
+   },
+   "194": {
+    "name": "Мавзолей Карабура"
+   },
+   "195": {
+    "name": "Туркестан"
+   },
+   "196": {
+    "name": "Мавзолей Айкожа",
+    "summ": "Мавзолей Айкожа и мечеть в бескрайней степи."
+   },
+   "197": {
+    "name": "Мавзолей Карасопы",
+    "summ": "Мавзолей Карасопы и тушпара в Жанакоргане."
+   },
+   "198": {
+    "name": "Коккесене",
+    "summ": "Коккесене: мавзолей эпохи Караханидов, где идут раскопки."
+   },
+   "199": {
+    "name": "Сыгнак",
+    "summ": "Сыгнак, столица Ак-Орды, и мавзолей Сунак-ата."
+   },
+   "200": {
+    "name": "Мавзолей Окши-ата",
+    "summ": "Комплекс Окши-ата: мавзолеи нескольких святых."
+   },
+   "201": {
+    "name": "Кызылорда",
+    "summ": "Ночью добрались до Кызылорды."
+   },
+   "202": {
+    "name": "Село имени Н. Ильясова",
+    "summ": "Село Наги Ильясова: чистое и ухоженное."
+   },
+   "203": {
+    "name": "Комплекс Коркыт-ата",
+    "summ": "Комплекс Коркыт-ата: кобыз ветра."
+   },
+   "204": {
+    "name": "Мечеть Азильхан-ишана",
+    "summ": "Мечеть Азильхан-ишана в селе Актан батыр."
+   },
+   "205": {
+    "name": "Аральск",
+    "summ": "Аральск: рыба, концерт и Акеспе, оставленный на следующий раз."
+   },
+   "206": {
+    "name": "Уральск",
+    "summ": "Возвращение домой: 1 100 километров, едва не перевернувшаяся «Газель» и Даден-ата."
+   }
+  },
+  "segs": {
+   "Ала-Арча": "Ала-Арча",
+   "Алтын-Арасаннан УАЗикпен": "С Алтын-Арашана на УАЗике",
+   "Алтын-Арасанға жаяу": "Пешком на Алтын-Арашан",
+   "Ақсу шатқалы": "Каньон Аксу",
+   "Бектауата": "Бектау-Ата",
+   "Кіші Қайыңды": "Кши-Каинды",
+   "Рахманов сарқырамасы": "Рахмановский водопад",
+   "Сүлеймен-Тоо": "Сулайман-Тоо",
+   "Түнгі Түркістан": "Ночной Туркестан",
+   "Тұрбат, «Аватар» шатқалы": "Турбат, ущелье «Аватар»",
+   "Шайтанкөл": "Шайтанколь",
+   "Шарын шатқалы": "Чарынский каньон",
+   "Шоқтасты іздеу": "Поиски Шоктаса",
+   "Қайыңды, жалдамалы көлікпен": "Каинды, на наёмной машине",
+   "Қаратау, Хантағы": "Каратау, Хантаги",
+   "Әулиетау (Ұлытау)": "Аулиетау (Улытау)"
+  }
+ },
+ "en": {
+  "places": {
+   "2": {
+    "name": "Oral – Aral",
+    "summ": "Day one: a 15-hour drive from Oral to Aral.",
+    "label": "Oral"
+   },
+   "2001": {
+    "name": "Aral",
+    "summ": "The first stop: a welcoming guesthouse in Aral.",
+    "label": "Aral"
+   },
+   "3": {
+    "name": "Aral – Taraz",
+    "summ": "From Aral to Taraz: a nap on a topchan in a roadside café and a detour to the ancient town of Sauran.",
+    "label": "Taraz"
+   },
+   "4": {
+    "name": "Kostobe settlement",
+    "summ": "UNESCO sites near Taraz: Kostobe, Akyrtas and Kulan. At night we crossed the Too-Ashuu pass to Toktogul."
+   },
+   "5": {
+    "name": "Akyrtas settlement"
+   },
+   "6": {
+    "name": "Kulan settlement"
+   },
+   "7": {
+    "name": "Border"
+   },
+   "8": {
+    "name": "Too-Ashuu Pass"
+   },
+   "9": {
+    "name": "Toktogul"
+   },
+   "10": {
+    "name": "Toktogul Reservoir",
+    "summ": "The Toktogul Reservoir, the Arslanbob walnut forest and the old mountain road to Osh."
+   },
+   "11": {
+    "name": "Arslanbob walnut forest"
+   },
+   "12": {
+    "name": "Osh"
+   },
+   "13": {
+    "name": "Sulaiman-Too",
+    "summ": "Osh: Sulaiman-Too, a museum inside a cave and a 15th-century mosque."
+   },
+   "14": {
+    "name": "Uzgen archaeological and architectural complex",
+    "summ": "Uzgen: a Karakhanid minaret and three mausoleums, an encyclopaedia of architecture in one place."
+   },
+   "15": {
+    "name": "Bishkek",
+    "summ": "Along a new road prone to rockfalls and through a tunnel, we reached Bishkek at night."
+   },
+   "16": {
+    "name": "Ala-Archa National Park",
+    "summ": "Ala-Archa National Park: a suspension bridge, juniper forest and a waterfall."
+   },
+   "17": {
+    "name": "Sky Bridge",
+    "summ": "Sky Bridge: a suspension bridge above a 90-metre cliff."
+   },
+   "18": {
+    "name": "Panfilov Park",
+    "summ": "Bishkek on summit day: closed streets, closed museums and police everywhere."
+   },
+   "19": {
+    "name": "White House"
+   },
+   "20": {
+    "name": "Oak Park"
+   },
+   "21": {
+    "name": "Opera and Ballet Theatre"
+   },
+   "22": {
+    "name": "Victory Square"
+   },
+   "23": {
+    "name": "Clock Tower"
+   },
+   "24": {
+    "name": "Ala-Too Square"
+   },
+   "25": {
+    "name": "Ancient city of Suyab",
+    "summ": "The UNESCO-listed ancient town of Suyab (Ak-Beshim)."
+   },
+   "26": {
+    "name": "Burana Tower",
+    "summ": "The Burana Tower at Balasagun and an open-air museum of balbal stones."
+   },
+   "27": {
+    "name": "Tash Rabat caravanserai",
+    "summ": "Tash Rabat: a medieval caravanserai in the Tian Shan mountains."
+   },
+   "28": {
+    "name": "At-Bashy",
+    "summ": "At-Bashy: a cottage at the foot of the mountains and the Kyrgyz dish gulchatai."
+   },
+   "29": {
+    "name": "Cholpon-Ata",
+    "summ": "The Cholpon-Ata hippodrome and kok-boru arena: a Kazakh–Kyrgyz final in horseback wrestling."
+   },
+   "30": {
+    "name": "Kyrchyn valley",
+    "summ": "The Nomad Games village in the Kyrchyn valley: thirty thousand people, crowds and a long walk back at night."
+   },
+   "31": {
+    "name": "Dungan Mosque",
+    "summ": "The wooden mosque in Karakol built by the Dungan community."
+   },
+   "32": {
+    "name": "Holy Trinity Cathedral",
+    "summ": "The Holy Trinity Cathedral in Karakol."
+   },
+   "33": {
+    "name": "Jeti-Oguz Gorge",
+    "summ": "Jeti-Oguz Gorge: one of Kyrgyzstan's best-known natural sights."
+   },
+   "34": {
+    "name": "Ak-Suu",
+    "summ": "The village of Ak-Suu, where the hike to Altyn-Arashan begins."
+   },
+   "35": {
+    "name": "Altyn-Arashan",
+    "summ": "Altyn-Arashan: a 15 km hike, rain, a night in a yurt and a ride down in a UAZ."
+   },
+   "36": {
+    "name": "World Nomad Games",
+    "summ": "The Cholpon-Ata hippodrome: top baige, zhorga and an alaman race won by Kazakh horses."
+   },
+   "37": {
+    "name": "Issyk-Kul",
+    "summ": "The shore of Issyk-Kul and evening traffic jams in Cholpon-Ata."
+   },
+   "38": {
+    "name": "Petroglyphs",
+    "summ": "The open-air petroglyph museum in Cholpon-Ata."
+   },
+   "39": {
+    "name": "World Nomad Games",
+    "summ": "The bronze-medal kokpar match, grappling and the Kurmanjan Datka museum."
+   },
+   "40": {
+    "name": "Rybny Dvor",
+    "summ": "Trout grilled over coals: an unforgettable dinner on the shore of Issyk-Kul."
+   },
+   "41": {
+    "name": "World Nomad Games",
+    "summ": "The kokpar and kok-boru final: the most intense day between Kazakhstan and Kyrgyzstan."
+   },
+   "42": {
+    "name": "Konorchek Canyon",
+    "summ": "Konorchek, a canyon of red rock."
+   },
+   "43": {
+    "name": "Bishkek",
+    "summ": "Meeting a friend in Bishkek."
+   },
+   "44": {
+    "name": "Korday border crossing",
+    "summ": "Back home through Korday, and steppe stretching to the horizon."
+   },
+   "45": {
+    "name": "Tamgaly",
+    "summ": "Tamgaly: the jewel of Kazakhstan's petroglyphs."
+   },
+   "46": {
+    "name": "Site of the Battle of Anrakay",
+    "summ": "The Anrakay steppe, site of one of the three great battles won against the Dzungars."
+   },
+   "47": {
+    "name": "Almaty",
+    "summ": "We reached Almaty in the evening."
+   },
+   "48": {
+    "name": "Museum of Political Repression, Zhanalyk",
+    "summ": "The museum of victims of political repression in the village of Zhanalyk."
+   },
+   "49": {
+    "name": "Black Canyon",
+    "summ": "The Black Canyon and the Kolsai Lakes."
+   },
+   "50": {
+    "name": "Kolsai Lakes"
+   },
+   "51": {
+    "name": "Charyn Canyon",
+    "summ": "Charyn Canyon: my favourite place in Kazakhstan."
+   },
+   "52": {
+    "name": "Shonzhy hot springs",
+    "summ": "The Shonzhy hot springs: in the water until midnight."
+   },
+   "53": {
+    "name": "Zharkent prison",
+    "summ": "The wooden frame of a prison from the repression era in Zharkent."
+   },
+   "54": {
+    "name": "Zharkent Mosque",
+    "summ": "The Zharkent Mosque and the Kasteyev exhibition hall."
+   },
+   "55": {
+    "name": "Basshi, Altyn-Emel",
+    "summ": "Altyn-Emel National Park and the village of Basshi."
+   },
+   "56": {
+    "name": "Oshaktas",
+    "summ": "Oshaktas: an ancient sanctuary, or the hearth of Genghis Khan's army?"
+   },
+   "57": {
+    "name": "Shokan's spring",
+    "summ": "Shokan's spring: this time we couldn't find it."
+   },
+   "58": {
+    "name": "Singing Dune",
+    "summ": "Aigaikum, the singing dune."
+   },
+   "59": {
+    "name": "Zhaimak Batyr Mausoleum",
+    "summ": "The mausoleum of Zhaimak Batyr at the foot of the Dzungarian Alatau."
+   },
+   "60": {
+    "name": "Shokan Valikhanov's grave",
+    "summ": "The grave of Shokan Valikhanov."
+   },
+   "61": {
+    "name": "Shokan Valikhanov Museum",
+    "summ": "The Shokan museum in Shankhanai."
+   },
+   "62": {
+    "name": "Shumek waterfall, Koksu River",
+    "summ": "We didn't find the Shumek waterfall, but got to know the Koksu River."
+   },
+   "63": {
+    "name": "Taldykorgan",
+    "summ": "Taldykorgan: no overnight stop, straight on to Alakol."
+   },
+   "64": {
+    "name": "Alakol, Koktuma",
+    "summ": "Koktuma after the end of the season."
+   },
+   "65": {
+    "name": "Kozy Korpesh – Bayan Sulu Mausoleum",
+    "summ": "A morning swim in Alakol, the road to Ayagoz and the Kozy Korpesh – Bayan Sulu mausoleum."
+   },
+   "66": {
+    "name": "Zaysan",
+    "summ": "Along the Tarbagatai to Zaysan, and where the village name Kyzylkesik comes from."
+   },
+   "67": {
+    "name": "Cape Shekelmes",
+    "summ": "Shekelmes: a many-coloured canyon on the shore of Lake Zaysan."
+   },
+   "68": {
+    "name": "Kiin-Kerish",
+    "summ": "Kiin-Kerish: a red canyon that looks like another planet."
+   },
+   "69": {
+    "name": "Urunkhaika",
+    "summ": "Urunkhaika and Markakol: the most beautiful mountain lake and the uskuch fish."
+   },
+   "70": {
+    "name": "Berel",
+    "summ": "An operation to rescue a drone stuck in a pine tree, and the road to Berel."
+   },
+   "71": {
+    "name": "Rakhmanov Springs",
+    "summ": "The Rakhmanov Springs and waterfall in golden autumn."
+   },
+   "72": {
+    "name": "Rakhmanov Waterfall"
+   },
+   "73": {
+    "name": "Berel burial mounds",
+    "summ": "The Berel burial mounds: artefacts preserved under ice."
+   },
+   "74": {
+    "name": "Oskemen",
+    "summ": "Over a pass near an Altai village to Oskemen."
+   },
+   "75": {
+    "name": "Exploring Oskemen",
+    "summ": "Oskemen: trams and the current of the Irtysh."
+   },
+   "76": {
+    "name": "Akbaur",
+    "summ": "Akbaur: a Stone Age “observatory” and Saka settlements."
+   },
+   "77": {
+    "name": "Semey",
+    "summ": "Semey: the Abai museum and the bridge at night."
+   },
+   "78": {
+    "name": "Abai Museum"
+   },
+   "79": {
+    "name": "Akshoky, Kunanbai pantheon",
+    "summ": "Kunanbai's burial ground and museum in Akshoky."
+   },
+   "80": {
+    "name": "Enlik-Kebek cave",
+    "summ": "The Uitas cave where Enlik and Kebek took refuge."
+   },
+   "81": {
+    "name": "Abai–Shakarim memorial complex",
+    "summ": "Zhidebai: the Abai museum and the Abai–Shakarim memorial complex."
+   },
+   "82": {
+    "name": "Enlik–Kebek Mausoleum",
+    "summ": "The Enlik–Kebek mausoleum by the roadside."
+   },
+   "83": {
+    "name": "Alash Orda Museum",
+    "summ": "The Alash Orda museum in Semey."
+   },
+   "84": {
+    "name": "Single-minaret stone mosque",
+    "summ": "Stone and wooden mosques in the old part of Semey."
+   },
+   "85": {
+    "name": "Two-minaret stone mosque"
+   },
+   "87": {
+    "name": "Pavlodar",
+    "summ": "Semey to Pavlodar: an incident at a petrol station, and Kereku."
+   },
+   "88": {
+    "name": "Annunciation Cathedral",
+    "summ": "Pavlodar: the Mashhur Zhusup mosque, the old town and the Irtysh embankment."
+   },
+   "89": {
+    "name": "Mashhur Zhusup Mosque"
+   },
+   "90": {
+    "name": "Akmeshit Mosque"
+   },
+   "91": {
+    "name": "Chekhov Theatre"
+   },
+   "92": {
+    "name": "Embankment"
+   },
+   "93": {
+    "name": "Bayanaul",
+    "summ": "Bayanaul: Lake Toraigyr, the Konyr Auliye cave and Zhasybai."
+   },
+   "94": {
+    "name": "Kempirtas"
+   },
+   "95": {
+    "name": "Toraigyrov's grave"
+   },
+   "96": {
+    "name": "Konyr Auliye cave"
+   },
+   "97": {
+    "name": "Mashhur Zhusup Mausoleum",
+    "summ": "A night at the Mashhur Zhusup mausoleum."
+   },
+   "98": {
+    "name": "Zhayau Musa Mausoleum",
+    "summ": "The Zhayau Musa mausoleum standing alone in the open steppe."
+   },
+   "99": {
+    "name": "Bukhar Zhyrau Mausoleum",
+    "summ": "The snow-white Bukhar Zhyrau mausoleum in the middle of a burnt steppe."
+   },
+   "100": {
+    "name": "Shormanov family pantheon"
+   },
+   "101": {
+    "name": "Karkaraly",
+    "summ": "Karkaraly and the mosque built by Kunanbai."
+   },
+   "102": {
+    "name": "Kunanbai Mosque"
+   },
+   "103": {
+    "name": "Shaitankol",
+    "summ": "Shaitankol: a tiny lake high up in the hills."
+   },
+   "104": {
+    "name": "Temirtau",
+    "summ": "Fixing a tyre in Temirtau: “Now say all that in Russian.”"
+   },
+   "105": {
+    "name": "Burabay",
+    "summ": "We reached Burabay at night: the secret of a cheap hotel."
+   },
+   "106": {
+    "name": "Birzhan Sal's grave",
+    "summ": "The grave of Birzhan Sal."
+   },
+   "107": {
+    "name": "Botai culture",
+    "summ": "A reconstruction of a Botai culture settlement in Burabay."
+   },
+   "108": {
+    "name": "Kokshetau",
+    "summ": "The Karasai–Agyntai complex, the Aiganym estate and mausoleum, and the Akan Seri mausoleum at night."
+   },
+   "109": {
+    "name": "Karasai – Agyntai complex"
+   },
+   "110": {
+    "name": "Aiganym estate"
+   },
+   "111": {
+    "name": "Aiganym Mausoleum"
+   },
+   "112": {
+    "name": "Akan Seri Mausoleum"
+   },
+   "113": {
+    "name": "Petropavl"
+   },
+   "114": {
+    "name": "Regional Museum of Local History",
+    "summ": "Petropavl: 19th- and 20th-century buildings and Abylai's residence."
+   },
+   "116": {
+    "name": "Abai and Pushkin monument"
+   },
+   "117": {
+    "name": "Independence Street"
+   },
+   "118": {
+    "name": "Abylai Khan's residence"
+   },
+   "119": {
+    "name": "Regional Drama Theatre"
+   },
+   "120": {
+    "name": "Sabit Mukanov Theatre"
+   },
+   "121": {
+    "name": "Kostanay",
+    "summ": "From Petropavl to Kostanay: the power of a simple “As bolsyn!” (“Enjoy your meal!”)."
+   },
+   "122": {
+    "name": "Ibrai Altynsarin Museum",
+    "summ": "The Ibrai Altynsarin museum and mausoleum in Kostanay."
+   },
+   "123": {
+    "name": "Ibrai Altynsarin Mausoleum"
+   },
+   "124": {
+    "name": "Ushtogay Square",
+    "summ": "Ushtogay Square: a geoglyph visible only from a bird's-eye view."
+   },
+   "125": {
+    "name": "Mirzhakyp Dulatov Mausoleum",
+    "summ": "The mausoleum of Mirzhakyp Dulatov in the village of Bidaiyk."
+   },
+   "126": {
+    "name": "Torgai",
+    "summ": "We reached Torgai at night."
+   },
+   "127": {
+    "name": "Khan Mola (Abulkhair Khan Mausoleum)",
+    "summ": "Khan Mola: Abulkhair's mausoleum, saigas and blinds in an empty house."
+   },
+   "128": {
+    "name": "Ibrai Altynsarin's school",
+    "summ": "Ibrai's school in Torgai and the Shakshak Zhanibek and Alash museums."
+   },
+   "129": {
+    "name": "Shakshak Zhanibek Museum"
+   },
+   "130": {
+    "name": "Alash Orda Museum"
+   },
+   "131": {
+    "name": "Tazh Torgai complex",
+    "summ": "The Tazh Torgai complex and the mausoleums of Amangeldy and Keiki Batyr."
+   },
+   "132": {
+    "name": "Amangeldy Mausoleum"
+   },
+   "133": {
+    "name": "Keiki Batyr Mausoleum"
+   },
+   "134": {
+    "name": "Ulytau"
+   },
+   "135": {
+    "name": "Ulytau landscape",
+    "summ": "The Auliyetau peak in Ulytau and a healing spring."
+   },
+   "136": {
+    "name": "Ulytau National Park"
+   },
+   "137": {
+    "name": "Baskamyr settlement",
+    "summ": "The Baskamyr settlement and the Ayakkamyr mausoleum."
+   },
+   "138": {
+    "name": "Ayakkamyr Mausoleum"
+   },
+   "139": {
+    "name": "Alasha Khan Mausoleum",
+    "summ": "The Alasha Khan mausoleum, the Jochi Khan mausoleum and Dombauyl."
+   },
+   "140": {
+    "name": "Dombauyl necropolis"
+   },
+   "141": {
+    "name": "Jochi Khan Mausoleum"
+   },
+   "142": {
+    "name": "Zhezkazgan"
+   },
+   "143": {
+    "name": "Terekty Auliye petroglyphs",
+    "summ": "Petroglyphs at the Terekty Auliye complex and the Zhuban Ana mausoleum."
+   },
+   "144": {
+    "name": "Zhuban Ana Mausoleum"
+   },
+   "145": {
+    "name": "Karaganda"
+   },
+   "146": {
+    "name": "“Where? In Karaganda” monument",
+    "summ": "Karaganda: the “Where? In Karaganda” monument and Nazarbayev Street."
+   },
+   "147": {
+    "name": "S. Seifullin Theatre"
+   },
+   "148": {
+    "name": "Miners' Glory monument"
+   },
+   "149": {
+    "name": "Stanislavsky Theatre"
+   },
+   "150": {
+    "name": "Karlag",
+    "summ": "The Karlag museum: around 30 rooms."
+   },
+   "151": {
+    "name": "Aksoran",
+    "summ": "Aksoran and the Begazy–Dandybai necropolis at night."
+   },
+   "152": {
+    "name": "Begazy"
+   },
+   "153": {
+    "name": "Balkhash"
+   },
+   "154": {
+    "name": "Bektau-Ata",
+    "summ": "Bektau-Ata: a treeless mountain of solid rock and the most expensive tea."
+   },
+   "155": {
+    "name": "Taraz"
+   },
+   "156": {
+    "name": "Nametbai Mosque",
+    "summ": "Old Taraz: the Nametbai and Abdukadyr mosques, Tekturmas, Ancient Taraz, the Kali Zhunis bathhouse and Aisha Bibi."
+   },
+   "157": {
+    "name": "Tekturmas Mausoleum"
+   },
+   "158": {
+    "name": "Abdukadyr Mosque"
+   },
+   "159": {
+    "name": "Ancient Taraz"
+   },
+   "160": {
+    "name": "Kali Zhunis bathhouse"
+   },
+   "161": {
+    "name": "Aisha Bibi Mausoleum"
+   },
+   "162": {
+    "name": "Zhabagly",
+    "summ": "Aksu Canyon: face to face with a bear."
+   },
+   "163": {
+    "name": "Kishi Kaiyndy",
+    "summ": "Kishi and Ulken Kaiyndy: a car that nearly rolled over."
+   },
+   "164": {
+    "name": "Ulken Kaiyndy"
+   },
+   "1641": {
+    "name": "Where the car nearly rolled over"
+   },
+   "165": {
+    "name": "Lake Balykty",
+    "summ": "Lake Balykty: crystal-clear water and a Red Book fish."
+   },
+   "166": {
+    "name": "All Saints Church",
+    "summ": "Sairam by night: Ibrahim Ata, Karashash Ana, Mir Ali Baba, the Kyzyr minaret and Abdel Aziz Baba."
+   },
+   "167": {
+    "name": "Ibrahim Ata"
+   },
+   "168": {
+    "name": "Karashash Ana Mausoleum"
+   },
+   "169": {
+    "name": "Mir Ali Baba"
+   },
+   "170": {
+    "name": "Kyzyr Minaret"
+   },
+   "171": {
+    "name": "Abdel Aziz Baba Mausoleum"
+   },
+   "172": {
+    "name": "Shymkent"
+   },
+   "173": {
+    "name": "Domalak Ana Mausoleum",
+    "summ": "Domalak Ana, the Akmeshit cave, Baidibek Ata and the search for Shoktas."
+   },
+   "174": {
+    "name": "Akmeshit Cave"
+   },
+   "175": {
+    "name": "Baidibek Ata Mausoleum"
+   },
+   "176": {
+    "name": "Shoktas petroglyphs"
+   },
+   "177": {
+    "name": "Shymkent"
+   },
+   "178": {
+    "name": "Saraphana Park",
+    "summ": "Saraphana Park and the “Avatar” gorge in Nurlantau."
+   },
+   "179": {
+    "name": "Turbat, Nurlantau"
+   },
+   "180": {
+    "name": "Ordabasy",
+    "summ": "Ordabasy: a small but wonderful museum."
+   },
+   "181": {
+    "name": "Arystan Bab Mausoleum",
+    "summ": "The Arystan Bab mausoleum and Otrar at night."
+   },
+   "182": {
+    "name": "Otrar"
+   },
+   "183": {
+    "name": "Gauhar Ana Mausoleum",
+    "summ": "Turkistan by night and the Gauhar Ana mausoleum."
+   },
+   "184": {
+    "name": "Turkistan"
+   },
+   "185": {
+    "name": "Mausoleum of Khoja Ahmed Yasawi",
+    "summ": "The Mausoleum of Khoja Ahmed Yasawi, the Azret Sultan museum and the Aspan theatre."
+   },
+   "186": {
+    "name": "Great Steppe Centre"
+   },
+   "187": {
+    "name": "Azret Sultan Museum"
+   },
+   "188": {
+    "name": "Ancient Kultobe site"
+   },
+   "189": {
+    "name": "Aspan Theatre"
+   },
+   "190": {
+    "name": "Karatau Nature Reserve",
+    "summ": "Rainy Karatau: the Khantagy trail and a collapsed rock."
+   },
+   "191": {
+    "name": "Baba Tukti Shashty Aziz Mausoleum",
+    "summ": "The mausoleums of Baba Tukti Shashty Aziz and Iskhak Bab."
+   },
+   "192": {
+    "name": "Iskhak Bab Mausoleum"
+   },
+   "193": {
+    "name": "Sozak village",
+    "summ": "The Karabura mausoleum in Sozak, and Khaknazar, which we didn't reach."
+   },
+   "194": {
+    "name": "Karabura Mausoleum"
+   },
+   "195": {
+    "name": "Turkistan"
+   },
+   "196": {
+    "name": "Aikozha Mausoleum",
+    "summ": "The Aikozha mausoleum and a mosque in the endless steppe."
+   },
+   "197": {
+    "name": "Karasopy Mausoleum",
+    "summ": "The Karasopy mausoleum and tushpara dumplings in Zhanakorgan."
+   },
+   "198": {
+    "name": "Kokkesene",
+    "summ": "Kokkesene: a Karakhanid-era mausoleum under excavation."
+   },
+   "199": {
+    "name": "Sygnak",
+    "summ": "Sygnak, capital of the White Horde, and the Sunak Ata mausoleum."
+   },
+   "200": {
+    "name": "Okshy Ata Mausoleum",
+    "summ": "The Okshy Ata complex: the mausoleums of several saints."
+   },
+   "201": {
+    "name": "Kyzylorda",
+    "summ": "We reached Kyzylorda at night."
+   },
+   "202": {
+    "name": "N. Iliyasov village",
+    "summ": "The village of Nagi Iliyasov: clean and well kept."
+   },
+   "203": {
+    "name": "Korkyt Ata memorial",
+    "summ": "The Korkyt Ata memorial: a kobyz played by the wind."
+   },
+   "204": {
+    "name": "Azilkhan Ishan Mosque",
+    "summ": "The Azilkhan Ishan mosque in the village of Aktan Batyr."
+   },
+   "205": {
+    "name": "Aral",
+    "summ": "Aral: fish, a concert, and Akespe saved for next time."
+   },
+   "206": {
+    "name": "Oral",
+    "summ": "Heading home: 1,100 kilometres, a Gazelle van that nearly rolled over, and Daden Ata."
+   }
+  },
+  "segs": {
+   "Ала-Арча": "Ala-Archa",
+   "Алтын-Арасаннан УАЗикпен": "Down from Altyn-Arashan by UAZ",
+   "Алтын-Арасанға жаяу": "Hike to Altyn-Arashan",
+   "Ақсу шатқалы": "Aksu Canyon",
+   "Бектауата": "Bektau-Ata",
+   "Кіші Қайыңды": "Kishi Kaiyndy",
+   "Рахманов сарқырамасы": "Rakhmanov Waterfall",
+   "Сүлеймен-Тоо": "Sulaiman-Too",
+   "Түнгі Түркістан": "Turkistan by night",
+   "Тұрбат, «Аватар» шатқалы": "Turbat, “Avatar” gorge",
+   "Шайтанкөл": "Shaitankol",
+   "Шарын шатқалы": "Charyn Canyon",
+   "Шоқтасты іздеу": "Searching for Shoktas",
+   "Қайыңды, жалдамалы көлікпен": "Kaiyndy, by hired vehicle",
+   "Қаратау, Хантағы": "Karatau, Khantagy",
+   "Әулиетау (Ұлытау)": "Auliyetau (Ulytau)"
+  }
+ }
+}

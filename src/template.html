@@ -249,6 +249,10 @@ body.explore.tiled:not(.paged) #attr{display:block}
 .ptools{position:absolute;top:44px;right:22px;z-index:2;display:flex;gap:6px}.ptools .thm{padding:7px 9px;line-height:0}
 :root .hero .ptools .thm,:root .hero .ptools .lng{background:rgba(255,255,255,.88);color:#1d2a36;border-color:transparent}
 @media (max-width:760px){.ptools{top:10px}.ptools .thm{padding:6px 8px}}
+#ainote{position:fixed;left:0;right:0;margin:0 auto;width:max-content;bottom:16px;z-index:40;display:flex;gap:12px;align-items:flex-start;max-width:min(560px,calc(100% - 16px));padding:12px 14px;font-size:13px;line-height:1.45;color:var(--ink2)}
+#ainote button{flex:none;padding:0 8px;font-size:18px;line-height:1.3}
+.orig{font-family:inherit!important;font-style:italic;font-size:12.5px!important;color:var(--muted)!important}
+.cover .ai{margin-top:18px;font-size:11px;letter-spacing:.3px;opacity:.7}
 .wrap{position:relative}.pthm{position:absolute;top:44px;right:22px;padding:7px 9px;line-height:0}@media (max-width:760px){.pthm{top:10px;padding:6px 8px}}
 .bk-top .thm{padding:6px 8px;line-height:0;flex:none}
 .ib{display:inline-flex;align-items:center;gap:5px}
@@ -393,7 +397,7 @@ const I18N={ru:{
 'км — картадағы маршрут бойынша.':'км — по маршруту на карте.','22 465 км':'22 465 км',
 '— спидометр бойынша. Айырмасы қала ішіндегі жүрістерден, адасқан жерлер мен қайта айналған жолдардан шыққан.':'— по спидометру. Разница набежала за счёт поездок внутри городов, мест, где мы плутали, и возвратов.',
 'Ескертпелер':'Примечания',
-'«Шамамен» белгісі бар нысандар мен Алтын-Арасаннан УАЗикпен түскен жол шамамен көрсетілген.':'Объекты с пометкой «примерно» и спуск с Алтын-Арасана на УАЗике показаны приблизительно.',
+'«Шамамен» белгісі бар нысандар мен Алтын-Арасаннан УАЗикпен түскен жол шамамен көрсетілген.':'Объекты с пометкой «примерно» и спуск с Алтын-Арашана на УАЗике показаны приблизительно.',
 'Жабу':'Закрыть',
 'Қала, ауыл':'Город, село','Археология':'Археология','Тарихи нысан':'Исторический объект','Діни нысан':'Религиозный объект','Мәдени нысан':'Культурный объект','Табиғат':'Природа','Оқиға, іс-шара':'Событие','Шекара':'Граница','Өткел':'Брод','Көпір':'Мост','Қауіпті сәт':'Опасный момент',
 'Көлікпен':'На машине','Трекинг':'Треккинг','Жалдамалы көлік':'Наёмный транспорт',
@@ -424,7 +428,7 @@ const I18N={ru:{
 'Маршрут пен нысандар жақында қосылады':'Маршрут и объекты появятся скоро',
 'Қазақстан мен Қырғызстан<br>25 тамыз – 7 қазан 2026':'Казахстан и Кыргызстан<br>25 августа – 7 октября 2026','44 күн · 22 465 км':'44 дня · 22 465 км',
 'Steppe Odyssey 2026 — 44 күн, 22 мың шақырым':'Steppe Odyssey 2026 — 44 дня, 22 тысячи километров',
-'км':'км','күн_pl':'дней','44 күн':'44 дня'
+'км':'км','күн_pl':'дней','Күнделік жазбасы әзірге тек қазақша.':'Эта запись дневника пока доступна только на казахском.','AI_NOTE':'Перевод на русский язык сделан с помощью искусственного интеллекта и может содержать неточности. Оригинал — на казахском.','AI_SHORT':'Перевод выполнен с помощью ИИ. Оригинал — на казахском.','44 күн':'44 дня'
 },en:{
 'Steppe Odyssey 2026: анимацияланған маршрут картасы':'Steppe Odyssey 2026: animated route map',
 'Қазақстан мен Қырғызстан · 25.08–07.10.2026':'Kazakhstan and Kyrgyzstan · 25.08–07.10.2026',
@@ -444,7 +448,7 @@ const I18N={ru:{
 'км — картадағы маршрут бойынша.':'km along the route on the map.','22 465 км':'22 465 km',
 '— спидометр бойынша. Айырмасы қала ішіндегі жүрістерден, адасқан жерлер мен қайта айналған жолдардан шыққан.':'by the odometer. The difference comes from driving within towns, wrong turns and doubling back.',
 'Ескертпелер':'Notes',
-'«Шамамен» белгісі бар нысандар мен Алтын-Арасаннан УАЗикпен түскен жол шамамен көрсетілген.':'Places marked “approx.” and the UAZ ride down from Altyn-Arasan are shown approximately.',
+'«Шамамен» белгісі бар нысандар мен Алтын-Арасаннан УАЗикпен түскен жол шамамен көрсетілген.':'Places marked “approx.” and the UAZ ride down from Altyn-Arashan are shown approximately.',
 'Жабу':'Close',
 'Қала, ауыл':'Town, village','Археология':'Archaeology','Тарихи нысан':'Historic site','Діни нысан':'Religious site','Мәдени нысан':'Cultural site','Табиғат':'Nature','Оқиға, іс-шара':'Event','Шекара':'Border','Өткел':'Ford','Көпір':'Bridge','Қауіпті сәт':'Close call',
 'Көлікпен':'By car','Трекинг':'Trekking','Жалдамалы көлік':'Hired vehicle',
@@ -475,10 +479,13 @@ const I18N={ru:{
 'Маршрут пен нысандар жақында қосылады':'Route and places coming soon',
 'Қазақстан мен Қырғызстан<br>25 тамыз – 7 қазан 2026':'Kazakhstan and Kyrgyzstan<br>25 August – 7 October 2026','44 күн · 22 465 км':'44 days · 22 465 km',
 'Steppe Odyssey 2026 — 44 күн, 22 мың шақырым':'Steppe Odyssey 2026 — 44 days, 22,000 km',
-'км':'km','күн_pl':'days','44 күн':'44 days'
+'км':'km','күн_pl':'days','Күнделік жазбасы әзірге тек қазақша.':'This diary entry is only available in Kazakh for now.','AI_NOTE':'The English translation was made with artificial intelligence and may contain inaccuracies. The original is in Kazakh.','AI_SHORT':'Translated with AI. The original is in Kazakh.','44 күн':'44 days'
 }};
 const LANG=document.documentElement.lang||'kk', L=I18N[LANG]||{};
 const _t=s=>L[s]??s.replace(/_pl$/,''), KM=_t('км');
+const TRD=(DATA.tr||{})[LANG]||{}, TP=id=>(TRD.places||{})[id]||{};
+const PN=p=>TP(p.id).name||p.name, PS=p=>TP(p.id).summ||p.summ, PLB=p=>TP(p.id).label||p.label, SL=l=>(TRD.segs||{})[l]||l;
+const NOTEH=p=>{const t=TP(p.id).note;return (LANG!=='kk'&&!t?`<p class="orig">${_t('Күнделік жазбасы әзірге тек қазақша.')}</p>`:'')+(t||p.note).split(/\n+/).map(x=>`<p>${esc(x)}</p>`).join('')};
 const DAYN=n=>LANG==='ru'?`День ${n}`:LANG==='en'?`Day ${n}`:`${n}-күн`;
 const DAYANIM=n=>LANG==='ru'?`День ${n} в анимации`:LANG==='en'?`Day ${n} in the animation`:`${n}-күнді анимацияда көру`;
 const plr=(n,f)=>{const a=n%10,b=n%100;return a===1&&b!==11?f[0]:a>=2&&a<=4&&(b<10||b>=20)?f[1]:f[2]};
@@ -489,6 +496,9 @@ window.setLang=function(v){try{localStorage.setItem('sapar-lang',v)}catch(e){}co
 if(LANG!=='kk'){const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),ns=[];while(w.nextNode())ns.push(w.currentNode);
   ns.forEach(n=>{if(n.parentNode.nodeName==='SCRIPT')return;const v=n.nodeValue,k=v.trim();if(k&&L[k]!=null)n.nodeValue=v.replace(k,L[k])});
   document.querySelectorAll('[title],[aria-label],[placeholder]').forEach(e=>['title','aria-label','placeholder'].forEach(a=>{const v=e.getAttribute(a);if(v&&L[v]!=null)e.setAttribute(a,L[v])}))}
+if(LANG!=='kk'){let seen=null;try{seen=localStorage.getItem('sapar-ainote-'+LANG)}catch(e){}
+  if(!seen){const n=document.createElement('div');n.id='ainote';n.className='card';n.innerHTML=`<span>${_t('AI_NOTE')}</span><button aria-label="${_t('Жабу')}">×</button>`;
+    n.querySelector('button').onclick=()=>{n.remove();try{localStorage.setItem('sapar-ainote-'+LANG,'1')}catch(e){}};document.body.appendChild(n)}}
 const MONS={kk:['қаңтар','ақпан','наурыз','сәуір','мамыр','маусым','шілде','тамыз','қыркүйек','қазан','қараша','желтоқсан'],
  ru:['январь','февраль','март','апрель','май','июнь','июль','август','сентябрь','октябрь','ноябрь','декабрь'],
  en:['January','February','March','April','May','June','July','August','September','October','November','December']};
@@ -710,7 +720,7 @@ function draw(){
   else if(!done)d.places.forEach(p=>{if(p.lat!=null&&p.rt<=t)cand.push([p,1])});
   if(MODE!=='map')for(let i=0;i<=di;i++)days[i].places.forEach(p=>{if(p.cat==='city'&&p.lat!=null&&(done||i<di||p.rt<=t)&&!(i===di&&!done))cand.push([p,0])});
   ctx.textAlign='left';
-  cand.forEach(([p,cur])=>{const fs=(cur?13:11.5)*VS;ctx.font=`${cur?700:600} ${fs/k}px Inter,"PT Sans"`;const nm=p.label||p.name;
+  cand.forEach(([p,cur])=>{const fs=(cur?13:11.5)*VS;ctx.font=`${cur?700:600} ${fs/k}px Inter,"PT Sans"`;const nm=PLB(p)||PN(p);
     const x=p.xy[0]+(cur?13:9)*VS/k,y=p.xy[1],w=ctx.measureText(nm).width,h=(fs+3)/k;
     if(placed.some(b=>x<b[2]&&x+w>b[0]&&y-h/2<b[3]&&y+h/2>b[1]))return;placed.push([x-2/k,y-h/2,x+w,y+h/2]);halo(nm,x,y,k,cur?TH.label:TH.label2)});
   // vehicle
@@ -734,8 +744,8 @@ function renderDay(i){const d=days[i];shown=i;
   const w=d.segs.filter(s=>s.mode==='walk').reduce((a,s)=>a+s.km,0);
   $('dkm').textContent=d.km?`${fmt(d.km)} ${KM}`+(w?` · ${_t('трекинг')} ${fmt1(w)} ${KM}`:''):(w?`${_t('трекинг')} ${fmt1(w)} ${KM}`:_t('қаланы аралау'));
   $('ddate').textContent=fmtDate(d.date);
-  $('segs').innerHTML=d.segs.filter(s=>s.mode!=='car').map((s,j)=>`<span class="seg ${s.mode==='walk'?'walk':'x4'}" data-k="${d.segs.indexOf(s)}">${esc(s.label.replace(' (шамамен)',''))} · ${fmt1(s.km)} ${KM}${s.approx?' · '+_t('шамамен'):''}</span>`).join('');
-  $('places').innerHTML=(d.segs.length?'':'<div class="rest">'+_t('Бұл күні ұзақ жол жүрмей, қаланы араладық.')+'</div>')+d.places.map(p=>`<div class="pl" id="pl-${p.id}" data-id="${p.id}">${icon(p.cat)}<div class="tx"><div class="nm">${esc(p.name)}${p.lat!=null&&p.approx?'<span class="tag">'+_t('шамамен')+'</span>':''}</div>${p.summ?`<div class="sm">${esc(p.summ)}</div>`:''}${p.note?`<details${openId===p.id?' open':''}><summary>${_t('Күнделік')}</summary>${p.note.split(/\n+/).map(x=>`<p>${esc(x)}</p>`).join('')}</details>`:''}</div></div>`).join('');
+  $('segs').innerHTML=d.segs.filter(s=>s.mode!=='car').map((s,j)=>`<span class="seg ${s.mode==='walk'?'walk':'x4'}" data-k="${d.segs.indexOf(s)}">${esc(SL(s.label).replace(' (шамамен)',''))} · ${fmt1(s.km)} ${KM}${s.approx?' · '+_t('шамамен'):''}</span>`).join('');
+  $('places').innerHTML=(d.segs.length?'':'<div class="rest">'+_t('Бұл күні ұзақ жол жүрмей, қаланы араладық.')+'</div>')+d.places.map(p=>`<div class="pl" id="pl-${p.id}" data-id="${p.id}">${icon(p.cat)}<div class="tx"><div class="nm">${esc(PN(p))}${p.lat!=null&&p.approx?'<span class="tag">'+_t('шамамен')+'</span>':''}</div>${p.summ?`<div class="sm">${esc(PS(p))}</div>`:''}${p.note?`<details${openId===p.id?' open':''}><summary>${_t('Күнделік')}</summary>${NOTEH(p)}</details>`:''}</div></div>`).join('');
   $('places').querySelectorAll('.nm').forEach(n=>n.onclick=()=>{const p=d.places.find(x=>x.id==n.closest('.pl').dataset.id);if(p&&p.xy){focusPlace(p,d)}});
   [...ticks.children].forEach((e,j)=>e.classList.toggle('cur',j===i));
   $('places').scrollTop=0;
@@ -773,7 +783,7 @@ addEventListener('keydown',e=>{if(e.target.tagName==='BUTTON'&&e.key===' ')retur
 const tip=$('tip');
 function hideTip(){tip.style.display='none'}
 function pick(cx,cy){const x=(cx-tr.x)/tr.k,y=(cy-tr.y)/tr.k;let best=null,bd=Infinity;hits.forEach(h=>{const r=Math.max(h.r,(MODE==='map'?14:11)/tr.k),dd=(h.p.xy[0]-x)**2+(h.p.xy[1]-y)**2;if(dd<r*r&&dd<bd){bd=dd;best=h}});return best}
-function showTip(h,cx,cy){tip.innerHTML=`<b>${esc(h.p.name)}</b><div class="m">${DAYN(h.d.n)} · ${fmtDate(h.d.date)}${h.p.approx?' · '+_t('орны шамамен'):''}</div>${h.p.summ?`<div class="s">${esc(h.p.summ)}</div>`:''}${h.p.note?'<button id="tipMore">'+_t('Күнделікті оқу')+'</button>':''}`;
+function showTip(h,cx,cy){tip.innerHTML=`<b>${esc(PN(h.p))}</b><div class="m">${DAYN(h.d.n)} · ${fmtDate(h.d.date)}${h.p.approx?' · '+_t('орны шамамен'):''}</div>${h.p.summ?`<div class="s">${esc(PS(h.p))}</div>`:''}${h.p.note?'<button id="tipMore">'+_t('Күнделікті оқу')+'</button>':''}`;
   tip.style.display='block';const r=tip.getBoundingClientRect();tip.style.left=Math.min(W-r.width-8,cx+12)+'px';tip.style.top=Math.max(8,Math.min(H-r.height-8,cy+12))+'px';
   const b=$('tipMore');if(b)b.onclick=()=>{openId=h.p.id;const i=days.indexOf(h.d);if(curDay()!==i&&t<TT){t=h.d.t1-1e-3}renderDay(curDay()===i||t>=TT?i:curDay());if(t>=TT)renderDay(i);$('panel').classList.add('open');$('toggle').textContent=_t('Жасыру ▴');const e=$('pl-'+h.p.id);if(e){e.classList.add('sel');e.scrollIntoView({block:'center'})}hideTip()}}
 let down=null;cv.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY]});
@@ -800,26 +810,26 @@ function setMode(m){MODE=m;document.body.classList.toggle('explore',m==='map');$
   if(m==='map'){setPlaying(false);hideTip();t=TT;endDismissed=true;setFollow(false)}else{XSEL=null;shown=-1}
   document.body.classList.toggle('tiled',m==='map'&&BASE!=='scheme');syncProj();layout();updateUI();draw()}
 function fitAll(){const g=fitT(ALLBB,.06,50);d3.select(cv).call(zoom.transform,d3.zoomIdentity.translate(g.x,g.y).scale(g.k))}
-function xItems(){const q=XQ.trim().toLowerCase();return ALLP.filter(({p,d})=>XCAT.has(p.cat)&&(!XDAY||d.n==XDAY)&&(!q||(p.name+' '+(p.summ||'')+' '+(p.note||'')).toLowerCase().includes(q)))}
+function xItems(){const q=XQ.trim().toLowerCase();return ALLP.filter(({p,d})=>XCAT.has(p.cat)&&(!XDAY||d.n==XDAY)&&(!q||(p.name+' '+PN(p)+' '+(p.summ||'')+' '+(PS(p)||'')+' '+(p.note||'')).toLowerCase().includes(q)))}
 function xRender(){XSEL=null;const items=xItems();const cnt={};ALLP.forEach(({p})=>cnt[p.cat]=(cnt[p.cat]||0)+1);
   const day=XDAY?days[XDAY-1]:null,dd=day?String(day.n).padStart(2,'0'):'';
   $('places').innerHTML=`<div class="chips">${Object.keys(CATS).filter(c=>cnt[c]).map(c=>`<span class="chip${XCAT.has(c)?'':' off'}" data-c="${c}">${icon(c)}${_t(CATS[c][0])} <small>${cnt[c]}</small></span>`).join('')}</div>
    <div class="dl">${day?`<a href="${FILES}day-${dd}.gpx" data-gen="day:${day.n}" download>${DAYN(day.n)} · GPX</a>`:''}<a href="${FILES}steppe-odyssey-2026.gpx" data-gen="all" download>${_t('Бүкіл маршрут · GPX + KML')}</a><a href="${FILES}steppe-odyssey-2026-nysandar.csv" data-gen="csv" download>${_t('Нысандар · CSV')}</a>
    <div class="note">${_t('Файлдар ZIP мұрағатымен жүктеледі. Ішіндегі GPX файлын Organic Maps, Maps.me, Garmin, Suunto ашады, KML файлын Google Earth пен Google My Maps ашады. Маршрут ықшамдалған, сондықтан оны жолды шамамен көрсететін бағдар ретінде пайдаланыңыз.')}</div></div>
-   <div class="xcount">${NPL(items.length)}</div>`+items.map(({p,d})=>`<div class="pl x" data-id="${p.id}">${icon(p.cat)}<div class="tx"><div class="nm">${esc(p.name)}${p.lat!=null&&p.approx?'<span class="tag">'+_t('шамамен')+'</span>':''}</div><div class="xm">${DAYN(d.n)} · ${shortDate(d.date)} · ${_t(CATS[p.cat][0])}</div></div></div>`).join('');
+   <div class="xcount">${NPL(items.length)}</div>`+items.map(({p,d})=>`<div class="pl x" data-id="${p.id}">${icon(p.cat)}<div class="tx"><div class="nm">${esc(PN(p))}${p.lat!=null&&p.approx?'<span class="tag">'+_t('шамамен')+'</span>':''}</div><div class="xm">${DAYN(d.n)} · ${shortDate(d.date)} · ${_t(CATS[p.cat][0])}</div></div></div>`).join('');
   $('places').querySelectorAll('.chip').forEach(e=>e.onclick=()=>{const c=e.dataset.c;if(XCAT.has(c)&&XCAT.size===Object.keys(CATS).length){XCAT=new Set([c])}else if(XCAT.has(c)){XCAT.delete(c);if(!XCAT.size)XCAT=new Set(Object.keys(CATS))}else XCAT.add(c);xRender();draw()});
   $('places').querySelectorAll('.pl.x').forEach(e=>e.onclick=()=>xOpen(+e.dataset.id,true));
   $('places').scrollTop=0;draw()}
 function xOpen(id,fly){const it=ALLP.find(x=>x.p.id===id);if(!it)return;const{p,d}=it;XSEL=p;
   const ll=p.lat!=null?`${p.lat.toFixed(5)}, ${p.lon.toFixed(5)}`:'';
   $('places').innerHTML=`<div class="xd"><button class="back" id="xback">${_t('← Тізімге қайту')}</button>
-   <h2>${esc(p.name)}</h2>
+   <h2>${esc(PN(p))}</h2>
    <div class="meta">${icon(p.cat)}<span>${_t(CATS[p.cat][0])}</span><span>·</span><span>${DAYN(d.n)}, ${fmtDate(d.date)}</span>${p.approx?'<span>· '+_t('орны шамамен')+'</span>':''}</div>
-   ${p.summ?`<div class="sm">${esc(p.summ)}</div>`:''}
+   ${p.summ?`<div class="sm">${esc(PS(p))}</div>`:''}
    ${ll?`<div class="coord">${_t('Координаттары: ')}<code id="xll">${ll}</code><button id="xcopy">${_t('Көшіру')}</button></div>
    <div class="xlinks"><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lon}">Google Maps</a><a target="_blank" rel="noopener" href="https://2gis.kz/?m=${p.lon},${p.lat}/16">2GIS</a><a target="_blank" rel="noopener" href="https://yandex.kz/maps/?pt=${p.lon},${p.lat}&z=15&l=map">${_t('Яндекс Карталар')}</a></div>`:'<div class="coord">'+_t('Бұл нысанның координаты әзірге белгіленбеген.')+'</div>'}
    <div class="xlinks"><a href="#/kz2026/book/${p.id}">${_t('Күнделікте оқу')}</a><a href="#/kz2026/day/${d.n}">${DAYANIM(d.n)}</a><a href="${FILES}day-${String(d.n).padStart(2,'0')}.gpx" data-gen="day:${d.n}" download>${DAYN(d.n)} · GPX</a></div>
-   ${p.note?`<div class="diary"><h3>${_t('Күнделіктен')}</h3>${p.note.split(/\n+/).map(x=>`<p>${esc(x)}</p>`).join('')}</div>`:''}</div>`;
+   ${p.note?`<div class="diary"><h3>${_t('Күнделіктен')}</h3>${NOTEH(p)}</div>`:''}</div>`;
   $('xback').onclick=()=>{xRender();try{history.replaceState(null,'','#/kz2026/map')}catch(e){}};
   const cb=$('xcopy');if(cb)cb.onclick=()=>{const done=()=>{cb.textContent=_t('Көшірілді')};try{navigator.clipboard.writeText(ll).then(done,()=>{})}catch(e){}const r=document.createRange();r.selectNodeContents($('xll'));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);try{document.execCommand('copy');done()}catch(e){}};
   $('places').scrollTop=0;$('panel').classList.add('open');$('xtoggle').textContent=_t('Жасыру ▴');
@@ -877,7 +887,7 @@ function home(){document.title=_t('Мен көрген әлем — сапарл
   showPage(`<header class="hero"><video class="hero-v" muted loop playsinline autoplay preload="auto" poster="assets/hero-${hv}.jpg"${still?'':` src="assets/hero-${hv}.mp4"`}></video><div class="ptools">${langSel()}${thmBtn()}</div><div class="hero-in"><h1>${_t('Мен көрген <em>әлем</em>')}</h1><p class="lead">${_t('Асудан ашылған көрініс, көне мазардың тыныштығы, жол бойындағы ауыл мен бейтаныс адамның жылы сөзі. Әр сапардың өз оқиғасы бар, мұнда соның бәрімен бөлісемін.')}</p></div></header>
   <div class="wrap hw"><div class="trips">${TRIPS.map(x=>`<a class="trip card${x.ready?'':' soon'}" href="#/${x.id}"><span class="th">${x.ready?thumbSVG():emptySVG()}</span><div class="bd"><h2>${x.t} <span>${x.y}</span></h2><div class="where">${x.where}</div>${x.ready?`<div class="nums">${x.nums.map(n=>`<div><b>${n[0]}</b><span>${n[1]}</span></div>`).join('')}</div><div class="acts"><span class="pri">${_t('Анимация')}</span><span data-go="#/${x.id}/map">${_t('Карта мен маршрут')}</span></div>`:'<span class="badge">'+_t('Дайындалуда')+'</span>'}</div></a>`).join('')}</div>
   <div class="feat">${[['Анимация','Сапар күн-күнімен, көлік жүрген жолмен көрсетіледі.'],['Карта','Барлық нысан бір картада: түрі мен күні бойынша сүзіп, кез келгенін үлкейтіп қарауға болады.'],['Күнделік','Әр нысан туралы жолда жазылған жазба.'],['Жүктеп алу','Маршрут GPX пен KML форматында, нысандар тізімі CSV форматында.']].map(([a,b])=>`<div><b>${_t(a)}</b>${_t(b)}</div>`).join('')}</div>
-  <div class="foot">${_t('Маршруттар нақты жүрілген жол бойынша салынған. Негізгі карта: Natural Earth.')}</div></div>`);
+  <div class="foot">${_t('Маршруттар нақты жүрілген жол бойынша салынған. Негізгі карта: Natural Earth.')}${LANG!=='kk'?'<br>'+_t('AI_NOTE'):''}</div></div>`);
   $('page').querySelectorAll('[data-go]').forEach(e=>e.onclick=ev=>{ev.preventDefault();ev.stopPropagation();location.hash=e.dataset.go})}
 function soon(id){const x=TRIPS.find(z=>z.id===id);document.title=`${x.t} ${x.y} — ${_t('Мен көрген әлем')}`;
   showPage(`<div class="wrap"><div class="pgnav"><button onclick="location.hash='#/'">⌂ ${_t('Басты бет')}</button><button onclick="history.length>1?history.back():location.hash='#/'">${_t('← Артқа')}</button>${langSel()}${thmBtn()}</div><div class="brand" style="margin-top:28px">${_t('Дайындалуда')}</div><h1>${x.t} ${x.y}</h1><p class="lead">${x.where}. ${_t('Бұл сапардың картасы мен күнделігі дайындалып жатыр. Мұнда да Steppe Odyssey 2026 сияқты анимация, нысандар картасы, күнделік және жүктеп алуға болатын маршрут болады.')}</p>
@@ -888,8 +898,8 @@ $('goHome').onclick=()=>{location.hash='#/'};
 $('goBack').onclick=()=>{if(navDepth>0)history.back();else location.hash='#/'};
 // ----- book reader -----
 let BK={built:false,pages:1,spread:0,per:2,pw:0,gap:0};
-function bkBuild(){const parts=[`<div class="cover"><div class="k">${_t('Жол күнделігі')}</div><h1>Steppe Odyssey 2026</h1><div class="s">${_t('Қазақстан мен Қырғызстан<br>25 тамыз – 7 қазан 2026')}</div><div class="orn">✦ ✦ ✦</div><div class="s">${_t('44 күн · 22 465 км')}</div></div>`];
-  days.forEach(d=>{const ps=d.places.filter(p=>p.note);if(!ps.length)return;parts.push(`<div class="day" id="bkd-${d.n}"><h2>${DAYN(d.n)}</h2><div class="dd">${fmtDate(d.date)}</div>`+ps.map(p=>`<h3 id="bkp-${p.id}">${esc(p.name)}</h3>`+p.note.split(/\n+/).map(x=>`<p>${esc(x)}</p>`).join('')).join('')+'</div>')});
+function bkBuild(){const parts=[`<div class="cover"><div class="k">${_t('Жол күнделігі')}</div><h1>Steppe Odyssey 2026</h1><div class="s">${_t('Қазақстан мен Қырғызстан<br>25 тамыз – 7 қазан 2026')}</div><div class="orn">✦ ✦ ✦</div><div class="s">${_t('44 күн · 22 465 км')}</div>${LANG!=='kk'?`<div class="ai">${_t('AI_SHORT')}</div>`:''}</div>`];
+  days.forEach(d=>{const ps=d.places.filter(p=>p.note);if(!ps.length)return;parts.push(`<div class="day" id="bkd-${d.n}"><h2>${DAYN(d.n)}</h2><div class="dd">${fmtDate(d.date)}</div>`+ps.map(p=>`<h3 id="bkp-${p.id}">${esc(PN(p))}</h3>`+NOTEH(p)).join('')+'</div>')});
   parts.push('<div class="orn">✦</div>');$('bkFlow').innerHTML=parts.join('');
   $('bkToc').innerHTML='<option value="">'+_t('Мазмұны')+'</option>'+days.filter(d=>d.places.some(p=>p.note)).map(d=>`<option value="${d.n}">${DAYN(d.n)} · ${shortDate(d.date)}</option>`).join('');BK.built=true}
 function bkLayout(){const st=document.querySelector('.bk-stage').getBoundingClientRect(),two=st.width>=900;BK.per=two?2:1;
