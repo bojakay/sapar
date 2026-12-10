@@ -394,7 +394,7 @@ days.forEach((d,di)=>{
   d.segs.forEach(s=>{
     s.P=s.coords.map(c=>proj(c)); s.D=[0]; for(let i=1;i<s.coords.length;i++)s.D.push(s.D[i-1]+hav(s.coords[i-1],s.coords[i]));
     const L=s.D.at(-1)||1; s.D=s.D.map(x=>x/L*s.km); s.len=s.km;
-    s.dur=DUR[s.mode](s.km); s.t0=T; T+=s.dur;
+    s.dur=DUR[s.mode](s.km); s.t0=T; T+=s.dur; s.dn=d.n;
     const p=new Path2D(); s.P.forEach((q,i)=>i?p.lineTo(q[0],q[1]):p.moveTo(q[0],q[1])); s.path=p;
     if(s.mode==='car')carCum+=s.km; else if(s.mode==='walk')walkCum+=s.km;
   });
@@ -510,18 +510,19 @@ function draw(){
     else if(s.mode==='walk'){ctx.strokeStyle=TH.casing;ctx.lineWidth=4/k;ctx.setLineDash([]);stroke();ctx.strokeStyle=TH.walk;ctx.lineWidth=2.4/k;ctx.setLineDash([.1/k,4.5/k]);stroke()}
     else{ctx.strokeStyle=TH.casing;ctx.lineWidth=4.5/k;ctx.setLineDash([]);stroke();ctx.strokeStyle=TH.x4;ctx.lineWidth=2.6/k;ctx.setLineDash([7/k,4/k]);stroke()}
     ctx.setLineDash([])};
-  allSegs.forEach(s=>{if(done||s.t0+s.dur<=t)drawSeg(s,!done&&s.t0>=d.t0,null)});
+  const xd=MODE==='map'&&XDAY?XDAY:0, inDay=s=>!xd||s.dn==xd;
+  allSegs.forEach(s=>{if(inDay(s)&&(done||s.t0+s.dur<=t))drawSeg(s,!done&&s.t0>=d.t0,null)});
   if(!done){const s=curSeg(d);if(s){head=segHead(s,(t-s.t0)/s.dur);hs=s;drawSeg(s,true,head)}}
   // hiker badges at revealed treks
-  allSegs.forEach(s=>{if(s.mode==='walk'&&(done||s.t0<=t)){const q=s.P[0];walker(q[0],q[1],(k>8?.9:.62)/k)}});
+  allSegs.forEach(s=>{if(s.mode==='walk'&&inDay(s)&&(done||s.t0<=t)){const q=s.P[0];walker(q[0],q[1],(k>8?.9:.62)/k)}});
   // places
   hits=[];const big=k>3;
-  for(let i=0;i<=di;i++){days[i].places.forEach(p=>{if(p.lat==null)return;if(!(done||i<di||p.rt<=t))return;if(MODE==='map'&&!XCAT.has(p.cat))return;const cur=!done&&i===di;
+  for(let i=0;i<=di;i++){days[i].places.forEach(p=>{if(p.lat==null)return;if(!(done||i<di||p.rt<=t))return;if(MODE==='map'&&!XCAT.has(p.cat))return;if(xd&&days[i].n!=xd)return;const cur=!done&&i===di;
     if(MODE==='map'&&XSEL===p){ctx.beginPath();ctx.arc(p.xy[0],p.xy[1],17/k,0,7);ctx.fillStyle=TH.selFill;ctx.fill();ctx.lineWidth=2/k;ctx.strokeStyle=TH.car;ctx.stroke()}
     const r=(cur?9.5:(big?7:3.6))*VS/k;badge(p.xy[0],p.xy[1],r,p.cat,cur||big,k);hits.push({p,d:days[i],r})})}
   // labels: current day first, then all revealed cities
   const placed=[],cand=[];
-  if(MODE==='map'){if(XSEL&&XSEL.xy)cand.push([XSEL,1]);days.forEach(dd=>dd.places.forEach(p=>{if(p.lat!=null&&p!==XSEL&&XCAT.has(p.cat)&&(p.cat==='city'||k>5))cand.push([p,0])}))}
+  if(MODE==='map'){if(XSEL&&XSEL.xy&&(!xd||days[xd-1].places.includes(XSEL)))cand.push([XSEL,1]);days.forEach(dd=>{if(xd&&dd.n!=xd)return;dd.places.forEach(p=>{if(p.lat!=null&&p!==XSEL&&XCAT.has(p.cat)&&(p.cat==='city'||k>5||xd))cand.push([p,0])})})}
   else if(!done)d.places.forEach(p=>{if(p.lat!=null&&p.rt<=t)cand.push([p,1])});
   if(MODE!=='map')for(let i=0;i<=di;i++)days[i].places.forEach(p=>{if(p.cat==='city'&&p.lat!=null&&(done||i<di||p.rt<=t)&&!(i===di&&!done))cand.push([p,0])});
   ctx.textAlign='left';
@@ -642,7 +643,7 @@ function xOpen(id,fly){const it=ALLP.find(x=>x.p.id===id);if(!it)return;const{p,
   if(p.xy){const g=fitT(expand([p.xy,p.xy],22),0,30);if(fly)d3.select(cv).transition().duration(700).call(zoom.transform,d3.zoomIdentity.translate(g.x,g.y).scale(g.k));else{tr.k<4&&d3.select(cv).transition().duration(700).call(zoom.transform,d3.zoomIdentity.translate(g.x,g.y).scale(g.k))}}
   draw()}
 $('xq').oninput=e=>{XQ=e.target.value;$('panel').classList.add('open');xRender()};
-$('xday').onchange=e=>{XDAY=e.target.value?+e.target.value:'';xRender();if(XDAY){const d=days[XDAY-1];if(d.bb){const g=fitT(expand(d.bb,60),.15,40);d3.select(cv).transition().duration(700).call(zoom.transform,d3.zoomIdentity.translate(g.x,g.y).scale(g.k))}}else{const g=fitT(ALLBB,.06,50);d3.select(cv).transition().duration(700).call(zoom.transform,d3.zoomIdentity.translate(g.x,g.y).scale(g.k))}};
+$('xday').onchange=e=>{XDAY=e.target.value?+e.target.value:'';xRender();if(XDAY){const d=days[XDAY-1];if(d.bb){const g=fitT(expand(d.bb,60),W<760?.6:.2,40);d3.select(cv).transition().duration(700).call(zoom.transform,d3.zoomIdentity.translate(g.x,g.y).scale(g.k))}}else{const g=fitT(ALLBB,.06,50);d3.select(cv).transition().duration(700).call(zoom.transform,d3.zoomIdentity.translate(g.x,g.y).scale(g.k))}};
 $('xtoggle').onclick=()=>{const o=$('panel').classList.toggle('open');$('xtoggle').textContent=o?'Жасыру ▴':'Тізім ▾';layout()};
 
 // ----- downloads (artifact viewer needs the downloads capability; on a normal site the plain link works) -----
