@@ -1046,7 +1046,7 @@ let booted=false;
 /* GC — иесінің GoatCounter мекенжайындағы код (мысалы 'menkorgenalem'). Бос болса, санағыш мүлде істемейді.
    Әр сапар бір бет ашылғанда бір рет саналады (/kz2026), карточкада сан VC_MIN-нен асқанда ғана көрінеді.
    Иесі өз кірулерін санатпау үшін сайтты бір рет ?nocount=1 арқылы ашады (?nocount=0 — қайта санату). */
-const GC='',VC_MIN=100;
+const GC='bojakay',VC_MIN=1;
 (()=>{const q=new URLSearchParams(location.search).get('nocount');if(q!=null)try{q==='0'?localStorage.removeItem('sapar-nocount'):localStorage.setItem('sapar-nocount','1')}catch(e){}})();
 const VC_SENT=new Set();
 function vcHit(id){if(!GC||VC_SENT.has(id)||navigator.webdriver)return;VC_SENT.add(id);try{if(localStorage.getItem('sapar-nocount'))return}catch(e){}
