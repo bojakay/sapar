@@ -982,8 +982,25 @@ function bkLayout(){const st=document.querySelector('.bk-stage').getBoundingClie
 /* Бос орын: фото келесі бетке ауысып, алдыңғы беттің астында бос жер қалса —
    1) фото аз ғана кішірейсе сыятын болса, кішірейтіп сол орынға қоямыз;
    2) әйтпесе фотодан кейінгі сөйлемдерді алдына жылжытып, бос орынды мәтінмен толтырамыз (фото бір-екі сөйлем кейін шығады). */
-const BKFIX=[];
-function bkFit(f){f.querySelectorAll('p[data-tmp]').forEach(e=>e.remove());while(BKFIX.length){const [e,h,c]=BKFIX.pop();e.innerHTML=h;e.style.display='';if(c!=null)e.className=c}
+const BKFIX=[],BKSPL=[];
+/* Фото қай өлшемде алдыңғы бетке сыятынын нақты өлшеп табамыз (екіге бөлу әдісі) */
+function bkBS(set,ok,lo){set(1);if(ok())return true;set(lo);if(!ok())return false;let a=lo,b=1;for(let t=0;t<7;t++){const m=(a+b)/2;set(m);if(ok())a=m;else b=m}set(a);return true}
+/* Топтағы фото сыймаса: бір фотосын бөліп алып (жазуымен), алдыңғы беттегі бос орынға кішірейтіп қоямыз */
+function bkSplit(g,pv,f,v,VH,C,col,mg){const sn=[...g.querySelectorAll('.snap')];if(sn.length<2)return false;
+  const html=g.innerHTML,cls=g.className,ord=sn.length===3?[1,2,0]:[1,0];
+  const undo=nf=>{nf.remove();g.innerHTML=html;g.className=cls};
+  for(const i of ord){const a=sn[i],im=a.querySelector('img'),w=+im.getAttribute('width')||1,h=+im.getAttribute('height')||1;
+    const nf=document.createElement('figure');nf.className='snaps n1 v'+(i%3)+(h>w*1.1?' tall':'');nf.dataset.split='';
+    nf.append(a);const fc=document.createElement('figcaption');fc.textContent=im.alt;nf.append(fc);g.before(nf);
+    const rest=[...g.querySelectorAll('.snap img')],cap=[...new Set(rest.map(x=>x.alt))].join(' · ');
+    g.className=cls.replace(/\bn\d\b/,'n'+rest.length).replace(/\s*\b(vv|tall|big)\b/g,'')+(rest.length>1&&rest.every(x=>+x.getAttribute('height')>+x.getAttribute('width')*1.1)?' vv':'');
+    const gc=g.querySelector('figcaption');if(gc)gc.textContent=cap;
+    const ih=im.getBoundingClientRect().height;a.style.flex='0 0 auto';a.style.margin='0 auto';
+    const ok=bkBS(k=>{im.style.cssText=`height:${ih*k}px;width:auto;max-height:none;max-width:100%`},()=>C(nf.getBoundingClientRect(),f.getBoundingClientRect())===col-1,Math.min(.4,Math.max(.2,90/ih)));
+    if(ok){BKSPL.push([nf,g,html,cls]);return true}undo(nf)}
+  return false}
+function bkFit(f){while(BKSPL.length){const [nf,g,h,c]=BKSPL.pop();nf.remove();g.innerHTML=h;g.className=c}
+  f.querySelectorAll('p[data-tmp]').forEach(e=>e.remove());while(BKFIX.length){const [e,h,c]=BKFIX.pop();e.innerHTML=h;e.style.display='';if(c!=null)e.className=c}
   f.querySelectorAll('figure.snaps[data-fit]').forEach(g=>{g.removeAttribute('data-fit');g.querySelectorAll('.snap,img').forEach(e=>e.removeAttribute('style'))});
   const v=$('bkView'),VH=v.clientHeight,step=BK.pw+BK.gap,
     mg=g=>{const c=getComputedStyle(g);return parseFloat(c.marginTop)+parseFloat(c.marginBottom)};
@@ -991,16 +1008,16 @@ function bkFit(f){f.querySelectorAll('p[data-tmp]').forEach(e=>e.remove());while
   f.querySelectorAll('figure.snaps').forEach(g=>{const vr=v.getBoundingClientRect(),fr=f.getBoundingClientRect(),r=g.getBoundingClientRect();
     if(r.top-vr.top>40)return;const col=C(r,fr),pv=g.previousElementSibling;if(!pv||pv.tagName!=='P')return;
     const last=()=>{const rs=pv.getClientRects();return rs[rs.length-1]},lr=last();if(!lr||C(lr,fr)!==col-1)return;
-    {const t=dayTail(g,v,VH,C,fr);if(t&&t.col===col&&t.gap>VH*.3)return}
     const gap=vr.top+VH-lr.bottom;if(gap<60)return;
     const need=gap-mg(g)-parseFloat(getComputedStyle(pv).marginBottom)-6,im=[...g.querySelectorAll('img')],sn=[...g.querySelectorAll('.snap')],n3=g.classList.contains('n3')&&!g.classList.contains('vv');
     const H0=im.map(i=>i.getBoundingClientRect().height),ih0=n3?H0[0]+H0[1]:Math.max(...H0),k0=(need-(r.height-ih0))/ih0;
-    if(k0>=(nxOk(g)?.6:.4)){g.setAttribute('data-fit','');
-      for(let t=0,ex=0;t<5;t++,ex+=8){const rr=g.getBoundingClientRect(),hs=im.map(i=>i.getBoundingClientRect().height),ih=n3?hs[0]+hs[1]:Math.max(...hs),k=Math.min(1,(need-ex-(rr.height-ih))/ih);
-        if(n3)im.forEach((i,j)=>{i.style.maxHeight=hs[j]*k+'px'});
-        else{im.forEach((i,j)=>{i.style.cssText=`height:${hs[j]*k}px;width:auto;max-height:none;max-width:100%`});sn.forEach(e=>{e.style.flex='0 0 auto'});sn[0].style.marginLeft='auto';sn[sn.length-1].style.marginRight='auto'}
-        const r2=g.getBoundingClientRect();if(r2.top-v.getBoundingClientRect().top>40||C(r2,f.getBoundingClientRect())!==col)return}
+    {const t=dayTail(g,v,VH,C,fr);if(t&&t.col===col&&t.gap>VH*.3&&k0<.7&&sn.length<2)return}
+    if(k0>=.2){g.setAttribute('data-fit','');
+      const set=k=>{if(n3)im.forEach((i,j)=>{i.style.maxHeight=H0[j]*k+'px'});
+        else{im.forEach((i,j)=>{i.style.cssText=`height:${H0[j]*k}px;width:auto;max-height:none;max-width:100%`});sn.forEach(e=>{e.style.flex='0 0 auto'});sn[0].style.marginLeft='auto';sn[sn.length-1].style.marginRight='auto'}};
+      if(bkBS(set,()=>C(g.getBoundingClientRect(),f.getBoundingClientRect())===col-1,Math.min(.4,Math.max(.25,90/ih0))))return;
       g.removeAttribute('data-fit');g.querySelectorAll('.snap,img').forEach(e=>e.removeAttribute('style'))}
+    if(gap>=120&&bkSplit(g,pv,f,v,VH,C,col,mg))return;
     const nx=g.nextElementSibling;if(!nxOk(g)||nx.style.display==='none')return;let tp=pv;
     if(!nx.classList.contains('cont')){tp=document.createElement('p');tp.dataset.tmp='';g.before(tp);BKFIX.push([nx,nx.innerHTML,nx.className])}else BKFIX.push([pv,pv.innerHTML],[nx,nx.innerHTML]);
     const end=()=>{const rs=tp.getClientRects();return rs[rs.length-1]};
@@ -1017,7 +1034,7 @@ function bkFit(f){f.querySelectorAll('p[data-tmp]').forEach(e=>e.remove());while
   bkGrow(f,v,VH,C)}
 /* Фотоны үлкейту: астында бос орын болса немесе күннің соңғы бетінде бос орын қалса, сол орынның есебінен фото үлкейеді (мәтін алға жылжиды) */
 function dayTail(g,v,VH,C,fr){const d=g.closest('.day');if(!d)return null;const rs=d.getClientRects(),l=rs[rs.length-1];return l?{col:C(l,fr),gap:v.getBoundingClientRect().top+VH-l.bottom}:null}
-function bkGrow(f,v,VH,C){f.querySelectorAll('figure.snaps').forEach(g=>{if(g.classList.contains('n3')&&!g.classList.contains('vv'))return;
+function bkGrow(f,v,VH,C){f.querySelectorAll('figure.snaps').forEach(g=>{if(g.dataset.split!=null||(g.classList.contains('n3')&&!g.classList.contains('vv')))return;
   const vr=v.getBoundingClientRect(),fr=f.getBoundingClientRect(),r=g.getBoundingClientRect(),col=C(r,fr),mb=parseFloat(getComputedStyle(g).marginBottom);
   let e=g,nx=null;for(let i=0;i<40&&!nx;i++){while(e&&!e.nextElementSibling)e=e.parentElement;if(!e||e===f)break;e=e.nextElementSibling;
     if(e.classList.contains('trail')||e.style.display==='none'||!e.getClientRects().length)continue;nx=e}
