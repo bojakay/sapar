@@ -976,7 +976,42 @@ function bkLayout(){const st=document.querySelector('.bk-stage').getBoundingClie
   const v=$('bkView');v.style.left=padX+'px';v.style.top=padY+'px';v.style.width=(W-2*padX)+'px';v.style.height=(H-2*padY-18)+'px';
   const f=$('bkFlow');f.style.setProperty('--ph',(H-2*padY-18)+'px');f.style.columnWidth=BK.pw+'px';f.style.columnGap=BK.gap+'px';f.style.width=(W-2*padX)+'px';
   $('pgL').style.left=padX+'px';$('pgR').style.right=padX+'px';$('pgR').style.display=two?'':'none';
-  BK.pages=Math.max(1,Math.ceil((f.scrollWidth+BK.gap)/(BK.pw+BK.gap)));const fl=$('flip');fl.style.width=two?(W/2)+'px':W+'px';bkShow(false)}
+  bkFit(f);BK.pages=Math.max(1,Math.ceil((f.scrollWidth+BK.gap)/(BK.pw+BK.gap)));const fl=$('flip');fl.style.width=two?(W/2)+'px':W+'px';bkShow(false)}
+/* Бос орын: фото келесі бетке ауысып, алдыңғы беттің астында бос жер қалса —
+   1) фото аз ғана кішірейсе сыятын болса, кішірейтіп сол орынға қоямыз;
+   2) әйтпесе фотодан кейінгі сөйлемдерді алдына жылжытып, бос орынды мәтінмен толтырамыз (фото бір-екі сөйлем кейін шығады). */
+const BKFIX=[];
+function bkFit(f){f.querySelectorAll('p[data-tmp]').forEach(e=>e.remove());while(BKFIX.length){const [e,h,c]=BKFIX.pop();e.innerHTML=h;e.style.display='';if(c!=null)e.className=c}
+  f.querySelectorAll('figure.snaps[data-fit]').forEach(g=>{g.removeAttribute('data-fit');g.querySelectorAll('.snap,img').forEach(e=>e.removeAttribute('style'))});
+  const v=$('bkView'),VH=v.clientHeight,step=BK.pw+BK.gap,
+    mg=g=>{const c=getComputedStyle(g);return parseFloat(c.marginTop)+parseFloat(c.marginBottom)};
+  const C=(el,fr)=>Math.round((el.left-fr.left)/step);
+  f.querySelectorAll('figure.snaps').forEach(g=>{const vr=v.getBoundingClientRect(),fr=f.getBoundingClientRect(),r=g.getBoundingClientRect();
+    if(r.top-vr.top>40)return;const col=C(r,fr),pv=g.previousElementSibling;if(!pv||pv.tagName!=='P')return;
+    const last=()=>{const rs=pv.getClientRects();return rs[rs.length-1]},lr=last();if(!lr||C(lr,fr)!==col-1)return;
+    const gap=vr.top+VH-lr.bottom;if(gap<60)return;
+    const need=gap-mg(g)-parseFloat(getComputedStyle(pv).marginBottom)-6,im=[...g.querySelectorAll('img')],sn=[...g.querySelectorAll('.snap')],n3=g.classList.contains('n3')&&!g.classList.contains('vv');
+    const H0=im.map(i=>i.getBoundingClientRect().height),ih0=n3?H0[0]+H0[1]:Math.max(...H0),k0=(need-(r.height-ih0))/ih0;
+    if(k0>=(nxOk(g)?.6:.5)){g.setAttribute('data-fit','');
+      for(let t=0,ex=0;t<5;t++,ex+=8){const rr=g.getBoundingClientRect(),hs=im.map(i=>i.getBoundingClientRect().height),ih=n3?hs[0]+hs[1]:Math.max(...hs),k=Math.min(1,(need-ex-(rr.height-ih))/ih);
+        if(n3)im.forEach((i,j)=>{i.style.maxHeight=hs[j]*k+'px'});
+        else{im.forEach((i,j)=>{i.style.cssText=`height:${hs[j]*k}px;width:auto;max-height:none;max-width:100%`});sn.forEach(e=>{e.style.flex='0 0 auto'});sn[0].style.marginLeft='auto';sn[sn.length-1].style.marginRight='auto'}
+        const r2=g.getBoundingClientRect();if(r2.top-v.getBoundingClientRect().top>40||C(r2,f.getBoundingClientRect())!==col)return}
+      g.removeAttribute('data-fit');g.querySelectorAll('.snap,img').forEach(e=>e.removeAttribute('style'))}
+    const nx=g.nextElementSibling;if(!nxOk(g)||nx.style.display==='none')return;let tp=pv;
+    if(!nx.classList.contains('cont')){tp=document.createElement('p');tp.dataset.tmp='';g.before(tp);BKFIX.push([nx,nx.innerHTML,nx.className])}else BKFIX.push([pv,pv.innerHTML],[nx,nx.innerHTML]);
+    const end=()=>{const rs=tp.getClientRects();return rs[rs.length-1]};
+    const ss=nx.innerHTML.match(/[\s\S]*?(?:[.!?…]»?(?:\s+|$)|$)/g).filter(x=>x.trim()),lh=parseFloat(getComputedStyle(pv).lineHeight)||27,
+      prs=[...pv.getClientRects()],lines=Math.max(1,prs.reduce((a,q)=>a+q.height,0)/lh),cpl=pv.textContent.length/lines,cap=gap/lh*cpl*.92,
+      tail=(nx.nextElementSibling||{}).tagName==='FIGURE',ph=tp.innerHTML,nh=nx.innerHTML;
+    let cnt=0,sum=0;while(cnt<ss.length&&sum+ss[cnt].length<=cap){sum+=ss[cnt].length;cnt++}if(tail&&cnt>=ss.length)cnt=ss.length-1;
+    const apply=c=>{tp.innerHTML=(ph.trimEnd()+' '+ss.slice(0,c).join('').trim()).trim();const rest=ss.slice(c).join('');nx.innerHTML=rest;nx.style.display=rest.trim()?'':'none';if(c)nx.classList.add('cont')};
+    const ok=()=>{const rs=tp.getClientRects(),l=rs[rs.length-1];if(!l)return false;const fr2=f.getBoundingClientRect();return C(l,fr2)===col-1||C(g.getBoundingClientRect(),fr2)===col};
+    for(;cnt>0;cnt--){apply(cnt);if(ok())break}
+    if(!cnt){tp.innerHTML=ph;nx.innerHTML=nh;nx.style.display=''}
+    if(tp!==pv&&!tp.innerHTML){tp.remove();nx.className=BKFIX[BKFIX.length-1][2]}
+    })}
+const nxOk=g=>{const nx=g.nextElementSibling;return nx&&nx.tagName==='P'};
 function bkMax(){return Math.max(0,Math.ceil(BK.pages/BK.per)-1)}
 function bkShow(anim,dir){BK.spread=Math.max(0,Math.min(BK.spread,bkMax()));const step=(BK.pw+BK.gap)*BK.per,f=$('bkFlow');
   if(!anim)f.style.transition='none';f.style.transform=`translateX(${-BK.spread*step}px)`;if(!anim){f.offsetWidth;f.style.transition=''}
