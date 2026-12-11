@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Steppe Odyssey 2026 — 44 күн, 22 мың шақырым</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&family=Montserrat:wght@400;500;600;700;800&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&family=Montserrat:wght@400;500;600;700;800&family=PT+Serif:ital,wght@0,400;0,700;1,400&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
 <script>{const m=location.search.match(/[?&]theme=(\w+)/);let v=null;try{v=localStorage.getItem('sapar-theme')}catch(e){}const sys=()=>matchMedia('(prefers-color-scheme: dark)').matches?'dark':'novi';document.documentElement.dataset.theme=m?m[1]:(v==='dark'||v==='novi'?v:sys());if(!m&&!v)matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{try{if(localStorage.getItem('sapar-theme'))return}catch(e){}if(window.applyTheme)applyTheme(sys())})}</script>
 <script>window.LANG_ON=false;/* орысша/ағылшынша мазмұн аударылғанда true */{const m=location.search.match(/[?&]lang=(kk|ru|en)\b/);let v=null;try{if(window.LANG_ON)v=localStorage.getItem('sapar-lang')}catch(e){}document.documentElement.lang=m?m[1]:(v==='ru'||v==='en'||v==='kk'?v:'kk')}</script>
 <script>__D3__</script>
@@ -282,6 +282,33 @@ body.reading #book{display:flex}
 #bkFlow .cover .k{font-family:Inter,sans-serif;font-size:12px;letter-spacing:3px;text-transform:uppercase;color:#9a5b2a}
 #bkFlow .cover h1{font-family:Inter,sans-serif;font-size:40px;line-height:1.05;margin:14px 0;letter-spacing:-1px;color:#1d160e}
 #bkFlow .cover .s{color:#7a6a55;font-style:italic}
+#bkFlow .dhead{display:flex;align-items:center;gap:16px;margin:2px 0 .9em;break-after:avoid}
+#bkFlow .dstamp{flex:none;transform:rotate(-7deg);border:2px solid #b5562a;outline:1px solid rgba(181,86,42,.45);outline-offset:2px;border-radius:5px;padding:6px 9px 5px;color:#b5562a;font:700 12px/1.15 Montserrat,sans-serif;letter-spacing:1.6px;text-transform:uppercase;text-align:center;opacity:.88;mix-blend-mode:multiply}
+#bkFlow .dstamp small{display:block;font-weight:600;font-size:11px;letter-spacing:1px;margin-top:2px}
+#bkFlow .dhead h2{font:700 29px/1.02 Caveat,cursive;letter-spacing:0;text-transform:none;color:#1d160e;margin:0}
+#bkFlow .dhead .dd{font-size:13.5px;color:#7a6a55;font-style:italic;margin:3px 0 0}
+#bkFlow .tape,#bkFlow .snap::before{content:'';position:absolute;z-index:2;width:74px;height:20px;top:-10px;left:50%;margin-left:-37px;background:rgba(222,200,140,.62);transform:rotate(-3deg);box-shadow:0 1px 1px rgba(60,40,10,.08)}
+#bkFlow .droute{position:relative;margin:.3em 4px 1.3em;padding:6px;background:#fbf6ea linear-gradient(rgba(120,90,40,.075) 1px,transparent 1px) 0 0/18px 18px,#fbf6ea linear-gradient(90deg,rgba(120,90,40,.075) 1px,transparent 1px) 0 0/18px 18px;background-blend-mode:multiply;border-radius:2px;box-shadow:0 1px 2px rgba(60,40,10,.2),0 8px 16px rgba(60,40,10,.10);transform:rotate(-.7deg);break-inside:avoid}
+#bkFlow .droute svg{display:block;width:100%;height:auto;max-height:calc(var(--ph,600px)*.3)}
+#bkFlow .droute text{font:600 17px Caveat,cursive;fill:#3b2c1c}
+#bkFlow .droute text.nn{font:700 9px Montserrat,sans-serif}
+#bkFlow .droute figcaption{position:absolute;right:12px;bottom:4px;font:700 21px Caveat,cursive;color:#b5562a}
+#bkFlow p.cont{text-indent:0}
+#bkFlow .snaps{position:relative;display:flex;flex-wrap:wrap;align-items:flex-start;gap:12px;margin:1.1em 6px 1.2em;break-inside:avoid;text-indent:0}
+#bkFlow .snap{position:relative;display:block;flex:1 1 0;min-width:0;background:#fff;padding:7px 7px 10px;box-shadow:0 1px 2px rgba(40,25,5,.25),0 9px 18px rgba(40,25,5,.16);cursor:zoom-in;transition:transform .25s}
+#bkFlow .snap img{display:block;width:100%;height:auto;max-height:calc(var(--ph,600px)*.4);object-fit:cover;background:#e9e2d2}
+#bkFlow .snap:hover{transform:rotate(0) scale(1.02)!important;z-index:3}
+#bkFlow .snaps.n1 .snap{transform:rotate(-1.3deg)}#bkFlow .snaps.n1.v1 .snap{transform:rotate(1.1deg)}#bkFlow .snaps.n1.v2 .snap{transform:rotate(-.6deg);margin:0 8%}
+#bkFlow .snaps.n2 .snap:first-child{transform:rotate(-2.2deg)}#bkFlow .snaps.n2 .snap:nth-child(2){transform:rotate(1.8deg);margin-top:22px;margin-left:-22px}
+#bkFlow .snaps.n2 .snap img{max-height:calc(var(--ph,600px)*.3)}
+#bkFlow .snaps.n3 .snap:first-child{flex-basis:100%;transform:rotate(-1deg)}#bkFlow .snaps.n3 .snap:first-child img{max-height:calc(var(--ph,600px)*.27)}
+#bkFlow .snaps.n3 .snap:nth-child(2){transform:rotate(2deg);margin-top:-14px}#bkFlow .snaps.n3 .snap:nth-child(3){transform:rotate(-2.4deg);margin-top:-4px}
+#bkFlow .snaps.n3 .snap:nth-child(n+2) img{max-height:calc(var(--ph,600px)*.15)}
+#bkFlow .snap::before{opacity:0}#bkFlow .snaps .snap:first-child::before{opacity:1}#bkFlow .snaps.v1 .snap:first-child::before{left:12%;transform:rotate(-14deg)}#bkFlow .snaps.v2 .snap:first-child::before{left:auto;right:-14px;top:-6px;transform:rotate(38deg)}
+#bkFlow .snaps figcaption{flex-basis:100%;margin-top:2px;text-align:center;font:500 22px/1.1 Caveat,cursive;color:#5a4630}
+#bkFlow .trail{height:22px;margin:.5em 18% .3em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 22'%3E%3Cpath d='M8 11 C40 -2 70 22 110 11 S180 0 232 11' fill='none' stroke='%23c9a27a' stroke-width='1.6' stroke-dasharray='2 6' stroke-linecap='round'/%3E%3Ccircle cx='8' cy='11' r='3' fill='%23c9a27a'/%3E%3Ccircle cx='232' cy='11' r='3' fill='none' stroke='%23c9a27a' stroke-width='1.4'/%3E%3C/svg%3E") center/100% 100% no-repeat;break-after:avoid}
+#lbx{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;background:rgba(12,9,5,.9);cursor:zoom-out;padding:3vh 3vw}
+#lbx img{max-width:100%;max-height:100%;border:8px solid #fff;box-shadow:0 20px 60px rgba(0,0,0,.6)}
 #bkFlow .orn{text-align:center;color:#b08a55;margin:1em 0;letter-spacing:6px}
 .pgno{position:absolute;bottom:14px;font:12px "PT Serif",serif;color:#8a7a62}
 .flip{position:absolute;top:0;bottom:0;background:#efe4cc;transform-origin:left center;backface-visibility:hidden;pointer-events:none;box-shadow:-10px 0 30px rgba(0,0,0,.25);display:none}
@@ -899,16 +926,46 @@ $('goHome').onclick=()=>{location.hash='#/'};
 $('goBack').onclick=()=>{if(navDepth>0)history.back();else location.hash='#/'};
 // ----- book reader -----
 let BK={built:false,pages:1,spread:0,per:2,pw:0,gap:0};
+const PHOTOS=DATA.photos||{};
+const CAPT=x=>!x||!x.cap?'':typeof x.cap==='object'?(x.cap[LANG]||x.cap.kk||''):x.cap;
+function bkRoute(d){const cs=d.segs.filter(s=>s.coords&&s.coords.length>1);if(!cs.length)return'';
+  const all=cs.flatMap(s=>s.coords),lat0=all.reduce((a,c)=>a+c[1],0)/all.length,k=Math.cos(lat0*Math.PI/180),P=c=>[c[0]*k,-c[1]];
+  let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;all.forEach(c=>{const[x,y]=P(c);x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)});
+  const W=400,H=190,pad=30,sc=Math.min((W-2*pad)/Math.max(x1-x0,1e-4),(H-2*pad)/Math.max(y1-y0,1e-4)),ox=(W-(x1-x0)*sc)/2,oy=(H-(y1-y0)*sc)/2;
+  const Q=c=>{const[x,y]=P(c);return[(x-x0)*sc+ox,(y-y0)*sc+oy]},f=v=>v.toFixed(1);
+  const path=s=>{const q=s.coords.map(Q),o=[q[0]];for(const p of q){const l=o[o.length-1];if(Math.hypot(p[0]-l[0],p[1]-l[1])>1.6)o.push(p)}o.push(q[q.length-1]);return'M'+o.map(p=>f(p[0])+','+f(p[1])).join('L')};
+  const col={car:'#d9692a',walk:'#2f7f5f','4x4':'#9a6a1c'},dash={car:'',walk:' stroke-dasharray="1 5"','4x4':' stroke-dasharray="7 5"'};
+  let g=cs.map(s=>`<path d="${path(s)}" fill="none" stroke="#fbf6ea" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>`).join('')
+   +cs.map(s=>`<path class="rl" d="${path(s)}" fill="none" stroke="${col[s.mode]||col.car}" stroke-width="${s.mode==='car'?2.6:2.3}" stroke-linecap="round" stroke-linejoin="round"${dash[s.mode]||''}/>`).join('');
+  const pls=d.places.filter(p=>p.lat!=null).map(p=>Q([p.lon,p.lat])).filter(q=>q[0]>-5&&q[0]<W+5&&q[1]>-5&&q[1]<H+5);
+  g+=pls.map(q=>`<circle cx="${f(q[0])}" cy="${f(q[1])}" r="2.4" fill="#3b2c1c" opacity=".55"/>`).join('');
+  const a=Q(cs[0].coords[0]),b=Q(cs[cs.length-1].coords[cs[cs.length-1].coords.length-1]);
+  g+=`<circle cx="${f(a[0])}" cy="${f(a[1])}" r="4.6" fill="#fbf6ea" stroke="#d9692a" stroke-width="2"/><circle cx="${f(b[0])}" cy="${f(b[1])}" r="7.5" fill="none" stroke="#d9692a" stroke-width="1.2" opacity=".6"/><circle cx="${f(b[0])}" cy="${f(b[1])}" r="4" fill="#d9692a"/>`;
+  const t=d.places[0]&&PN(d.places[0]).split(/\s+[–-]\s+/);
+  const lab=(q,txt)=>{const r=q[0]>W/2;return`<text x="${f(q[0]+(r?-10:10))}" y="${f(Math.min(H-8,Math.max(16,q[1]+(q[1]<H/2?16:-9))))}" text-anchor="${r?'end':'start'}">${esc(txt)}</text>`};
+  const near=(q,p)=>p&&p.lat!=null&&(z=>Math.hypot(z[0]-q[0],z[1]-q[1])<28)(Q([p.lon,p.lat]));const L=d.places[d.places.length-1];
+  const la=t&&t.length===2?t[0]:'',lb=t&&t.length===2?t[1]:near(b,L)?PN(L):'';if(la)g+=lab(a,la);if(lb&&(!la||Math.hypot(a[0]-b[0],a[1]-b[1])>40))g+=lab(b,lb);
+  g+=`<g transform="translate(${W-18},20)" opacity=".55"><path d="M0,-9 L4,5 L0,2 L-4,5Z" fill="#3b2c1c"/><text y="-12" text-anchor="middle" class="nn">N</text></g>`;
+  const km=Math.round(d.km||cs.reduce((a,s)=>a+(s.km||0),0));
+  return `<figure class="droute"><span class="tape"></span><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(DAYN(d.n))}">${g}</svg>${km?`<figcaption>≈ ${km.toLocaleString('ru-RU').replace(/ /g,' ')} ${KM}</figcaption>`:''}</figure>`}
+function bkSnaps(p){const ph=(PHOTOS[p.id]||[]).slice(0,3);if(!ph.length)return'';const cap=ph.map(CAPT).find(Boolean);
+  return `<figure class="snaps n${ph.length} v${p.id%3}">`+ph.map(x=>`<a class="snap" href="${esc(x.f)}" data-lb><img src="${esc(x.t||x.f)}"${x.w?` width="${x.w}" height="${x.h}"`:''} loading="lazy" alt="${esc(CAPT(x)||PN(p))}"></a>`).join('')+(cap?`<figcaption>${esc(cap)}</figcaption>`:'')+'</figure>'}
+function bkSplit(h){const m=h.match(/^([\s\S]*?<p[^>]*>)([\s\S]*?)(<\/p>[\s\S]*)$/);if(!m||m[2].length<520)return null;
+  const t=m[2],goal=t.length*.42;let best=-1;t.replace(/[.!?…]\s+(?=[А-ЯӘҒҚҢӨҰҮҺІA-Z«])/g,(x,i)=>{const k=i+x.length;if(best<0||Math.abs(k-goal)<Math.abs(best-goal))best=k});
+  if(best<160||t.length-best<160)return null;return [m[1]+t.slice(0,best).trim()+'</p>','<p class="cont">'+t.slice(best)+m[3]]}
+function bkPlace(p,hide){const h=NOTEH(p),sn=bkSnaps(p),hd=hide?`<span id="bkp-${p.id}"></span>`:`<h3 id="bkp-${p.id}">${esc(PN(p))}</h3>`;if(!sn)return hd+h;
+  const sp=bkSplit(h);if(sp)return hd+sp[0]+sn+sp[1];const i=h.indexOf('</p>');return hd+(i>=0&&i<700?h.slice(0,i+4)+sn+h.slice(i+4):sn+h)}
+const bkHas=p=>p.note||(PHOTOS[p.id]||[]).length;
 function bkBuild(){const parts=[`<div class="cover"><div class="k">${_t('Жол күнделігі')}</div><h1>Steppe Odyssey 2026</h1><div class="s">${_t('Қазақстан мен Қырғызстан<br>25 тамыз – 7 қазан 2026')}</div><div class="orn">✦ ✦ ✦</div><div class="s">${_t('44 күн · 22 465 км')}</div>${LANG!=='kk'?`<div class="ai">${_t('AI_SHORT')}</div>`:''}</div>`];
-  days.forEach(d=>{const ps=d.places.filter(p=>p.note);if(!ps.length)return;parts.push(`<div class="day" id="bkd-${d.n}"><h2>${DAYN(d.n)}</h2><div class="dd">${fmtDate(d.date)}</div>`+ps.map(p=>`<h3 id="bkp-${p.id}">${esc(PN(p))}</h3>`+NOTEH(p)).join('')+'</div>')});
+  days.forEach(d=>{const ps=d.places.filter(bkHas);if(!ps.length)return;const r0=d.places[0]&&/\s[–-]\s/.test(PN(d.places[0])),t0=r0?PN(d.places[0]):d.places.length>1?PN(d.places[0])+' → '+PN(d.places[d.places.length-1]):PN(d.places[0]);parts.push(`<div class="day" id="bkd-${d.n}"><div class="dhead"><div class="dstamp">${DAYN(d.n)}<small>${shortDate(d.date)}</small></div><div><h2>${esc(t0)}</h2><div class="dd">${fmtDate(d.date)}</div></div></div>`+bkRoute(d)+ps.map(p=>bkPlace(p,r0&&p===d.places[0])).join('<div class="trail" aria-hidden="true"></div>')+'</div>')});
   parts.push('<div class="orn">✦</div>');$('bkFlow').innerHTML=parts.join('');
-  $('bkToc').innerHTML='<option value="">'+_t('Мазмұны')+'</option>'+days.filter(d=>d.places.some(p=>p.note)).map(d=>`<option value="${d.n}">${DAYN(d.n)} · ${shortDate(d.date)}</option>`).join('');BK.built=true}
+  $('bkToc').innerHTML='<option value="">'+_t('Мазмұны')+'</option>'+days.filter(d=>d.places.some(bkHas)).map(d=>`<option value="${d.n}">${DAYN(d.n)} · ${shortDate(d.date)}</option>`).join('');BK.built=true}
 function bkLayout(){const st=document.querySelector('.bk-stage').getBoundingClientRect(),two=st.width>=900;BK.per=two?2:1;
   const H=Math.min(st.height-10,900),W=Math.min(st.width-8,two?Math.min(1180,H*1.45):Math.min(560,H*.72));
   const bk=$('bk');bk.style.width=W+'px';bk.style.height=H+'px';bk.classList.toggle('two',two);
   const padX=two?44:26,padY=two?46:34;BK.gap=two?2*padX:2*padX;BK.pw=two?(W-4*padX)/2:(W-2*padX);
   const v=$('bkView');v.style.left=padX+'px';v.style.top=padY+'px';v.style.width=(W-2*padX)+'px';v.style.height=(H-2*padY-18)+'px';
-  const f=$('bkFlow');f.style.columnWidth=BK.pw+'px';f.style.columnGap=BK.gap+'px';f.style.width=(W-2*padX)+'px';
+  const f=$('bkFlow');f.style.setProperty('--ph',(H-2*padY-18)+'px');f.style.columnWidth=BK.pw+'px';f.style.columnGap=BK.gap+'px';f.style.width=(W-2*padX)+'px';
   $('pgL').style.left=padX+'px';$('pgR').style.right=padX+'px';$('pgR').style.display=two?'':'none';
   BK.pages=Math.max(1,Math.ceil((f.scrollWidth+BK.gap)/(BK.pw+BK.gap)));const fl=$('flip');fl.style.width=two?(W/2)+'px':W+'px';bkShow(false)}
 function bkMax(){return Math.max(0,Math.ceil(BK.pages/BK.per)-1)}
@@ -918,7 +975,7 @@ function bkShow(anim,dir){BK.spread=Math.max(0,Math.min(BK.spread,bkMax()));cons
   if(anim){const fl=$('flip'),two=BK.per===2,W=$('bk').offsetWidth;fl.className='flip'+(dir<0?' back':'');fl.style.left=dir<0?'0px':(two?W/2+'px':'0px');if(!two&&dir<0)fl.style.left='0px';fl.offsetWidth;fl.classList.add('go');setTimeout(()=>fl.className='flip',560)}}
 function bkTurn(dir){const n=BK.spread+dir;if(n<0||n>bkMax())return;BK.spread=n;bkShow(true,dir)}
 function bkGoto(el){if(!el)return;const f=$('bkFlow'),x=el.getBoundingClientRect().left-f.getBoundingClientRect().left;const page=Math.floor((x+2)/(BK.pw+BK.gap));BK.spread=Math.floor(page/BK.per);bkShow(false)}
-function openBook(target){if(!BK.built)bkBuild();document.body.classList.add('reading');requestAnimationFrame(()=>{bkLayout();if(target)bkGoto(target)})}
+function openBook(tg){if(!BK.built)bkBuild();const target=typeof tg==='string'?$(tg):tg;document.body.classList.add('reading');requestAnimationFrame(()=>{bkLayout();if(target)bkGoto(target);let s0=BK.spread;const redo=()=>{if(!document.body.classList.contains('reading')||BK.spread!==s0)return;bkLayout();if(target)bkGoto(target);s0=BK.spread};if(document.fonts){document.fonts.addEventListener('loadingdone',redo);setTimeout(()=>document.fonts.removeEventListener('loadingdone',redo),6000)}setTimeout(redo,700)})}
 $('bkPrev').onclick=()=>bkTurn(-1);$('bkNext').onclick=()=>bkTurn(1);
 $('bkClose').onclick=()=>{if(navDepth>0)history.back();else location.hash='#/kz2026'};
 $('bkToc').onchange=e=>{if(e.target.value)bkGoto($('bkd-'+e.target.value));e.target.value=''};
@@ -931,7 +988,7 @@ function route(){document.body.classList.remove('reading');const h=location.hash
   if(m=h.match(/^#\/(uz2024|ist2024)\/?/)){soon(m[1]);return}
   document.body.classList.remove('paged');document.title=_t('Steppe Odyssey 2026 — 44 күн, 22 мың шақырым');
   resize();
-  if(m=h.match(/^#\/kz2026\/book(?:\/(\d+))?$/)){if(!booted){setMode('story');t=0;fitAll();updateUI();booted=true}$('mBook').classList.add('on');openBook(m[1]?$('bkp-'+m[1])||(BK.built?null:null):null);if(m[1]&&!BK.built){} if(m[1])requestAnimationFrame(()=>requestAnimationFrame(()=>bkGoto($('bkp-'+m[1]))));return}
+  if(m=h.match(/^#\/kz2026\/book(?:\/(\d+))?$/)){if(!booted){setMode('story');t=0;fitAll();updateUI();booted=true}$('mBook').classList.add('on');openBook(m[1]?'bkp-'+m[1]:null);return}
   $('mBook').classList.remove('on');
   if(/^#\/kz2026\/map\/?$/.test(h)){setMode('map');xRender();fitAll();booted=true;return}
   if(m=h.match(/^#(?:\/kz2026\/p\/|p-)(\d+)$/)){setMode('map');xRender();if(!booted)fitAll();xOpen(+m[1],true);booted=true;return}
@@ -941,6 +998,8 @@ function route(){document.body.classList.remove('reading');const h=location.hash
   booted=true;updateUI();draw()}
 document.querySelectorAll('#xlayers button').forEach(b=>b.onclick=()=>setBase(b.dataset.b));
 $('goBack').insertAdjacentHTML('afterend',thmBtn('ib')+langSel());$('info').insertAdjacentHTML('beforebegin',langSel('hlng'));$('bkToc').insertAdjacentHTML('afterend',thmBtn()+langSel());
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[data-lb]');if(!a)return;e.preventDefault();const o=document.createElement('div');o.id='lbx';o.innerHTML=`<img src="${a.getAttribute('href')}" alt="${esc(a.querySelector('img').alt)}">`;o.onclick=()=>o.remove();document.body.appendChild(o)});
+addEventListener('keydown',e=>{const o=$('lbx');if(o&&e.key==='Escape'){o.remove();e.stopImmediatePropagation()}},true);
 addEventListener('hashchange',route);
 route();document.body.classList.remove('boot');document.fonts&&document.fonts.ready.then(draw);
 window.__V={TT,days,get t(){return t},

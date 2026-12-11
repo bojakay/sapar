@@ -83,6 +83,9 @@ def main():
     trp = os.path.join(DATA, 'kz2026.i18n.json')
     if os.path.exists(trp):
         data['tr'] = json.load(open(trp, encoding='utf-8'))
+    php = os.path.join(DATA, 'kz2026.photos.json')
+    if os.path.exists(php):
+        data['photos'] = json.load(open(php, encoding='utf-8'))
     page = tpl.replace('__D3__', d3).replace('__DATA__', json.dumps(data, ensure_ascii=False).replace('</', '<\\/'))
     open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8').write(page)
 
