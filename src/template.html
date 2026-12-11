@@ -983,11 +983,11 @@ function bkLayout(){const st=document.querySelector('.bk-stage').getBoundingClie
    1) фото аз ғана кішірейсе сыятын болса, кішірейтіп сол орынға қоямыз;
    2) әйтпесе фотодан кейінгі сөйлемдерді алдына жылжытып, бос орынды мәтінмен толтырамыз (фото бір-екі сөйлем кейін шығады). */
 const BKFIX=[],BKSPL=[];
-/* Фото қай өлшемде алдыңғы бетке сыятынын нақты өлшеп табамыз (екіге бөлу әдісі) */
-function bkBS(set,ok,lo){set(1);if(ok())return true;set(lo);if(!ok())return false;let a=lo,b=1;for(let t=0;t<7;t++){const m=(a+b)/2;set(m);if(ok())a=m;else b=m}set(a);return true}
+/* Фото өлшемін алдын ала есептеп, ең көбі 3 рет тексереміз (әр тексеру бүкіл кітапты қайта бөледі, сондықтан аз болуы керек) */
+function bkBS(set,ok,k,lo){k=Math.min(1,k);for(let t=0;t<3&&k>=lo;t++,k*=.9){set(k);if(ok())return true}return false}
 /* Топтағы фото сыймаса: бір фотосын бөліп алып (жазуымен), алдыңғы беттегі бос орынға кішірейтіп қоямыз */
 function bkSplit(g,pv,f,v,VH,C,col,mg){const sn=[...g.querySelectorAll('.snap')];if(sn.length<2)return false;
-  const html=g.innerHTML,cls=g.className,ord=sn.length===3?[1,2,0]:[1,0];
+  const html=g.innerHTML,cls=g.className,ord=sn.length===3?[1,2]:[1];
   const undo=nf=>{nf.remove();g.innerHTML=html;g.className=cls};
   for(const i of ord){const a=sn[i],im=a.querySelector('img'),w=+im.getAttribute('width')||1,h=+im.getAttribute('height')||1;
     const nf=document.createElement('figure');nf.className='snaps n1 v'+(i%3)+(h>w*1.1?' tall':'');nf.dataset.split='';
@@ -995,8 +995,9 @@ function bkSplit(g,pv,f,v,VH,C,col,mg){const sn=[...g.querySelectorAll('.snap')]
     const rest=[...g.querySelectorAll('.snap img')],cap=[...new Set(rest.map(x=>x.alt))].join(' · ');
     g.className=cls.replace(/\bn\d\b/,'n'+rest.length).replace(/\s*\b(vv|tall|big)\b/g,'')+(rest.length>1&&rest.every(x=>+x.getAttribute('height')>+x.getAttribute('width')*1.1)?' vv':'');
     const gc=g.querySelector('figcaption');if(gc)gc.textContent=cap;
-    const ih=im.getBoundingClientRect().height;a.style.flex='0 0 auto';a.style.margin='0 auto';
-    const ok=bkBS(k=>{im.style.cssText=`height:${ih*k}px;width:auto;max-height:none;max-width:100%`},()=>C(nf.getBoundingClientRect(),f.getBoundingClientRect())===col-1,Math.min(.4,Math.max(.2,90/ih)));
+    const ih=im.getBoundingClientRect().height,nh=nf.getBoundingClientRect().height,rs=pv.getClientRects(),gp=v.getBoundingClientRect().top+VH-rs[rs.length-1].bottom,OV=mg(nf)+(parseFloat(getComputedStyle(pv).lineHeight)||27)+6;
+    a.style.flex='0 0 auto';a.style.margin='0 auto';
+    const ok=bkBS(k=>{im.style.cssText=`height:${ih*k}px;width:auto;max-height:none;max-width:100%`},()=>C(nf.getBoundingClientRect(),f.getBoundingClientRect())===col-1,(gp-OV-(nh-ih))/ih,Math.min(.4,Math.max(.2,90/ih)));
     if(ok){BKSPL.push([nf,g,html,cls]);return true}undo(nf)}
   return false}
 function bkFit(f){while(BKSPL.length){const [nf,g,h,c]=BKSPL.pop();nf.remove();g.innerHTML=h;g.className=c}
@@ -1011,11 +1012,12 @@ function bkFit(f){while(BKSPL.length){const [nf,g,h,c]=BKSPL.pop();nf.remove();g
     const gap=vr.top+VH-lr.bottom;if(gap<60)return;
     const need=gap-mg(g)-parseFloat(getComputedStyle(pv).marginBottom)-6,im=[...g.querySelectorAll('img')],sn=[...g.querySelectorAll('.snap')],n3=g.classList.contains('n3')&&!g.classList.contains('vv');
     const H0=im.map(i=>i.getBoundingClientRect().height),ih0=n3?H0[0]+H0[1]:Math.max(...H0),k0=(need-(r.height-ih0))/ih0;
+    const OV=mg(g)+(parseFloat(getComputedStyle(pv).lineHeight)||27)+6;
     {const t=dayTail(g,v,VH,C,fr);if(t&&t.col===col&&t.gap>VH*.3&&k0<.7&&sn.length<2)return}
-    if(k0>=.2){g.setAttribute('data-fit','');
+    if((gap-OV-(r.height-ih0))/ih0>=.25){g.setAttribute('data-fit','');
       const set=k=>{if(n3)im.forEach((i,j)=>{i.style.maxHeight=H0[j]*k+'px'});
         else{im.forEach((i,j)=>{i.style.cssText=`height:${H0[j]*k}px;width:auto;max-height:none;max-width:100%`});sn.forEach(e=>{e.style.flex='0 0 auto'});sn[0].style.marginLeft='auto';sn[sn.length-1].style.marginRight='auto'}};
-      if(bkBS(set,()=>C(g.getBoundingClientRect(),f.getBoundingClientRect())===col-1,Math.min(.4,Math.max(.25,90/ih0))))return;
+      if(bkBS(set,()=>C(g.getBoundingClientRect(),f.getBoundingClientRect())===col-1,(gap-OV-(r.height-ih0))/ih0,Math.min(.4,Math.max(.25,90/ih0))))return;
       g.removeAttribute('data-fit');g.querySelectorAll('.snap,img').forEach(e=>e.removeAttribute('style'))}
     if(gap>=120&&bkSplit(g,pv,f,v,VH,C,col,mg))return;
     const nx=g.nextElementSibling;if(!nxOk(g)||nx.style.display==='none')return;let tp=pv;
@@ -1063,7 +1065,16 @@ function bkShow(anim,dir){BK.spread=Math.max(0,Math.min(BK.spread,bkMax()));cons
   if(anim){const fl=$('flip'),two=BK.per===2,W=$('bk').offsetWidth;fl.className='flip'+(dir<0?' back':'');fl.style.left=dir<0?'0px':(two?W/2+'px':'0px');if(!two&&dir<0)fl.style.left='0px';fl.offsetWidth;fl.classList.add('go');setTimeout(()=>fl.className='flip',560)}}
 function bkTurn(dir){const n=BK.spread+dir;if(n<0||n>bkMax())return;BK.spread=n;bkShow(true,dir)}
 function bkGoto(el){if(!el)return;const f=$('bkFlow'),x=el.getBoundingClientRect().left-f.getBoundingClientRect().left;const page=Math.floor((x+2)/(BK.pw+BK.gap));BK.spread=Math.floor(page/BK.per);bkShow(false)}
-function openBook(tg){if(!BK.built)bkBuild();const target=typeof tg==='string'?$(tg):tg;document.body.classList.add('reading');requestAnimationFrame(()=>{bkLayout();if(target)bkGoto(target);let s0=BK.spread;const redo=()=>{if(!document.body.classList.contains('reading')||BK.spread!==s0)return;bkLayout();if(target)bkGoto(target);s0=BK.spread};if(document.fonts){document.fonts.addEventListener('loadingdone',redo);setTimeout(()=>document.fonts.removeEventListener('loadingdone',redo),6000)}setTimeout(redo,700)})}
+/* Кітап қаріптерін алдын ала жүктейміз: беттер қаріп келмей тұрып бөлінсе, кейін бәрін қайта бөлуге тура келеді (ол баяу) */
+const BKFONTS=['16px "PT Serif"','700 16px "PT Serif"','italic 16px "PT Serif"','500 22px Caveat','700 29px Caveat'];
+function bkFontsLoad(){if(!document.fonts||!document.fonts.load)return Promise.resolve();return Promise.all(BKFONTS.map(f=>document.fonts.load(f,'Әәіңғүұқөһ Аа')).map(p=>p.catch(()=>{})))}
+function openBook(tg){if(!BK.built)bkBuild();const target=typeof tg==='string'?$(tg):tg;document.body.classList.add('reading');
+  const go=()=>{if(!document.body.classList.contains('reading'))return;bkLayout();if(target)bkGoto(target);let s0=BK.spread,sz=document.querySelector('.bk-stage').getBoundingClientRect();
+    let tm=0;const redo=()=>{clearTimeout(tm);tm=setTimeout(()=>{if(!document.body.classList.contains('reading')||BK.spread!==s0)return;bkLayout();if(target)bkGoto(target);s0=BK.spread},150)};
+    if(document.fonts&&document.fonts.status!=='loaded'){document.fonts.addEventListener('loadingdone',redo);setTimeout(()=>document.fonts.removeEventListener('loadingdone',redo),6000)}
+    setTimeout(()=>{const z=document.querySelector('.bk-stage').getBoundingClientRect();if(Math.abs(z.width-sz.width)>1||Math.abs(z.height-sz.height)>1)redo()},700)};
+  Promise.race([bkFontsLoad(),new Promise(r=>setTimeout(r,1500))]).then(()=>requestAnimationFrame(go))}
+setTimeout(()=>(window.requestIdleCallback||setTimeout)(bkFontsLoad),2000);
 $('bkPrev').onclick=()=>bkTurn(-1);$('bkNext').onclick=()=>bkTurn(1);
 $('bkClose').onclick=()=>{if(navDepth>0)history.back();else location.hash='#/kz2026'};
 $('bkToc').onchange=e=>{if(e.target.value)bkGoto($('bkd-'+e.target.value));e.target.value=''};
