@@ -1,0 +1,38 @@
+{
+ "204": [
+  {
+   "f": "assets/diary/kz2026/204-1.webp",
+   "t": "assets/diary/kz2026/204-1-t.webp",
+   "w": 900,
+   "h": 505,
+   "cap": "Әзілхан ишан мешіті"
+  }
+ ],
+ "206": [
+  {
+   "f": "assets/diary/kz2026/206-1.webp",
+   "t": "assets/diary/kz2026/206-1-t.webp",
+   "w": 900,
+   "h": 505,
+   "cap": "Үйге қайтар жол"
+  }
+ ],
+ "4": [
+  {
+   "f": "assets/diary/kz2026/4-1.webp",
+   "t": "assets/diary/kz2026/4-1-t.webp",
+   "w": 900,
+   "h": 507,
+   "cap": "Тараз, Қарахан кесенесі"
+  }
+ ],
+ "3": [
+  {
+   "f": "assets/diary/kz2026/3-1.webp",
+   "t": "assets/diary/kz2026/3-1-t.webp",
+   "w": 505,
+   "h": 900,
+   "cap": "Сауран қалашығы"
+  }
+ ]
+}

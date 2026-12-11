@@ -288,13 +288,13 @@ body.reading #book{display:flex}
 #bkFlow .dhead h2{font:700 29px/1.02 Caveat,cursive;letter-spacing:0;text-transform:none;color:#1d160e;margin:0}
 #bkFlow .dhead .dd{font-size:13.5px;color:#7a6a55;font-style:italic;margin:3px 0 0}
 #bkFlow .tape,#bkFlow .snap::before{content:'';position:absolute;z-index:2;width:74px;height:20px;top:-10px;left:50%;margin-left:-37px;background:rgba(222,200,140,.62);transform:rotate(-3deg);box-shadow:0 1px 1px rgba(60,40,10,.08)}
-#bkFlow .droute{position:relative;margin:.3em 4px 1.3em;padding:6px;background:#fbf6ea linear-gradient(rgba(120,90,40,.075) 1px,transparent 1px) 0 0/18px 18px,#fbf6ea linear-gradient(90deg,rgba(120,90,40,.075) 1px,transparent 1px) 0 0/18px 18px;background-blend-mode:multiply;border-radius:2px;box-shadow:0 1px 2px rgba(60,40,10,.2),0 8px 16px rgba(60,40,10,.10);transform:rotate(-.7deg);break-inside:avoid}
+#bkFlow .droute{position:relative;display:inline-block;vertical-align:top;width:calc(100% - 8px);box-sizing:border-box;margin:.3em 4px 1.3em;padding:6px;background:#fbf6ea linear-gradient(rgba(120,90,40,.075) 1px,transparent 1px) 0 0/18px 18px,#fbf6ea linear-gradient(90deg,rgba(120,90,40,.075) 1px,transparent 1px) 0 0/18px 18px;background-blend-mode:multiply;border-radius:2px;box-shadow:0 1px 2px rgba(60,40,10,.2),0 8px 16px rgba(60,40,10,.10);transform:rotate(-.7deg);break-inside:avoid}
 #bkFlow .droute svg{display:block;width:100%;height:auto;max-height:calc(var(--ph,600px)*.3)}
 #bkFlow .droute text{font:600 17px Caveat,cursive;fill:#3b2c1c}
 #bkFlow .droute text.nn{font:700 9px Montserrat,sans-serif}
 #bkFlow .droute figcaption{position:absolute;right:12px;bottom:4px;font:700 21px Caveat,cursive;color:#b5562a}
 #bkFlow p.cont{text-indent:0}
-#bkFlow .snaps{position:relative;display:flex;flex-wrap:wrap;align-items:flex-start;gap:12px;margin:1.1em 6px 1.2em;break-inside:avoid;text-indent:0}
+#bkFlow .snaps{position:relative;display:inline-flex;vertical-align:top;width:calc(100% - 12px);flex-wrap:wrap;align-items:flex-start;gap:12px;margin:.3em 6px 1.2em;padding-top:16px;break-inside:avoid;text-indent:0}
 #bkFlow .snap{position:relative;display:block;flex:1 1 0;min-width:0;background:#fff;padding:7px 7px 10px;box-shadow:0 1px 2px rgba(40,25,5,.25),0 9px 18px rgba(40,25,5,.16);cursor:zoom-in;transition:transform .25s}
 #bkFlow .snap img{display:block;width:100%;height:auto;max-height:calc(var(--ph,600px)*.4);object-fit:cover;background:#e9e2d2}
 #bkFlow .snap:hover{transform:rotate(0) scale(1.02)!important;z-index:3}
