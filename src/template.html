@@ -293,9 +293,10 @@ body.reading #book{display:flex}
 .bk-nav{display:flex;align-items:center;gap:14px;padding:12px 0 18px;color:var(--bk-muted);font-size:13px}
 .bk-nav button{width:44px;height:44px;border-radius:50%;font-size:20px;padding:0;color:var(--bk-ink);border-color:rgba(var(--bk-fg),.2)}
 @media (max-width:760px){.bk-top{padding:8px 10px}.bk-top .tt{display:none}#bkFlow{font-size:16px}}
+body.boot{background:var(--page-bg)}body.boot>*{visibility:hidden;animation:unboot 0s 6s forwards}@keyframes unboot{to{visibility:visible}}
 </style>
 </head>
-<body>
+<body class="boot">
 <canvas id="map" aria-label="Steppe Odyssey 2026: анимацияланған маршрут картасы"></canvas>
 
 <div id="head" class="card">
@@ -941,7 +942,7 @@ function route(){document.body.classList.remove('reading');const h=location.hash
 document.querySelectorAll('#xlayers button').forEach(b=>b.onclick=()=>setBase(b.dataset.b));
 $('goBack').insertAdjacentHTML('afterend',thmBtn('ib')+langSel());$('info').insertAdjacentHTML('beforebegin',langSel('hlng'));$('bkToc').insertAdjacentHTML('afterend',thmBtn()+langSel());
 addEventListener('hashchange',route);
-route();document.fonts&&document.fonts.ready.then(draw);
+route();document.body.classList.remove('boot');document.fonts&&document.fonts.ready.then(draw);
 window.__V={TT,days,get t(){return t},
  intro(){t=0;updateUI();const g=fitT(ALLBB,.06,50);d3.select(cv).call(zoom.transform,d3.zoomIdentity.translate(g.x,g.y).scale(g.k));draw()},
  show(id,v){$(id).style.display=v?'block':'none'},
