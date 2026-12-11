@@ -992,7 +992,7 @@ function bkFit(f){f.querySelectorAll('p[data-tmp]').forEach(e=>e.remove());while
     const gap=vr.top+VH-lr.bottom;if(gap<60)return;
     const need=gap-mg(g)-parseFloat(getComputedStyle(pv).marginBottom)-6,im=[...g.querySelectorAll('img')],sn=[...g.querySelectorAll('.snap')],n3=g.classList.contains('n3')&&!g.classList.contains('vv');
     const H0=im.map(i=>i.getBoundingClientRect().height),ih0=n3?H0[0]+H0[1]:Math.max(...H0),k0=(need-(r.height-ih0))/ih0;
-    if(k0>=(nxOk(g)?.6:.5)){g.setAttribute('data-fit','');
+    if(k0>=(nxOk(g)?.6:.4)){g.setAttribute('data-fit','');
       for(let t=0,ex=0;t<5;t++,ex+=8){const rr=g.getBoundingClientRect(),hs=im.map(i=>i.getBoundingClientRect().height),ih=n3?hs[0]+hs[1]:Math.max(...hs),k=Math.min(1,(need-ex-(rr.height-ih))/ih);
         if(n3)im.forEach((i,j)=>{i.style.maxHeight=hs[j]*k+'px'});
         else{im.forEach((i,j)=>{i.style.cssText=`height:${hs[j]*k}px;width:auto;max-height:none;max-width:100%`});sn.forEach(e=>{e.style.flex='0 0 auto'});sn[0].style.marginLeft='auto';sn[sn.length-1].style.marginRight='auto'}
@@ -1004,13 +1004,27 @@ function bkFit(f){f.querySelectorAll('p[data-tmp]').forEach(e=>e.remove());while
     const ss=nx.innerHTML.match(/[\s\S]*?(?:[.!?…]»?(?:\s+|$)|$)/g).filter(x=>x.trim()),lh=parseFloat(getComputedStyle(pv).lineHeight)||27,
       prs=[...pv.getClientRects()],lines=Math.max(1,prs.reduce((a,q)=>a+q.height,0)/lh),cpl=pv.textContent.length/lines,cap=gap/lh*cpl*.92,
       tail=(nx.nextElementSibling||{}).tagName==='FIGURE',ph=tp.innerHTML,nh=nx.innerHTML;
-    let cnt=0,sum=0;while(cnt<ss.length&&sum+ss[cnt].length<=cap){sum+=ss[cnt].length;cnt++}if(tail&&cnt>=ss.length)cnt=ss.length-1;
+    let cnt=0,sum=0;while(cnt<ss.length&&cnt<3&&sum+ss[cnt].length<=cap){sum+=ss[cnt].length;cnt++}if(tail&&cnt>=ss.length)cnt=ss.length-1;
     const apply=c=>{tp.innerHTML=(ph.trimEnd()+' '+ss.slice(0,c).join('').trim()).trim();const rest=ss.slice(c).join('');nx.innerHTML=rest;nx.style.display=rest.trim()?'':'none';if(c)nx.classList.add('cont')};
     const ok=()=>{const rs=tp.getClientRects(),l=rs[rs.length-1];if(!l)return false;const fr2=f.getBoundingClientRect();return C(l,fr2)===col-1||C(g.getBoundingClientRect(),fr2)===col};
     for(;cnt>0;cnt--){apply(cnt);if(ok())break}
     if(!cnt){tp.innerHTML=ph;nx.innerHTML=nh;nx.style.display=''}
     if(tp!==pv&&!tp.innerHTML){tp.remove();nx.className=BKFIX[BKFIX.length-1][2]}
-    })}
+    });
+  bkGrow(f,v,VH,C)}
+/* Фото бетте жалғыз тұрса (астында мәтін жоқ), бетке сыятындай үлкейтеміз */
+function bkGrow(f,v,VH,C){f.querySelectorAll('figure.snaps').forEach(g=>{if(g.classList.contains('n3')&&!g.classList.contains('vv'))return;
+  const vr=v.getBoundingClientRect(),fr=f.getBoundingClientRect(),r=g.getBoundingClientRect();if(r.top-vr.top>40)return;const col=C(r,fr);
+  let e=g,nx=null;for(let i=0;i<40&&!nx;i++){while(e&&!e.nextElementSibling)e=e.parentElement;if(!e||e===f)break;e=e.nextElementSibling;
+    if(e.classList.contains('trail')||e.style.display==='none'||!e.getClientRects().length)continue;nx=e}
+  if(nx){const q=nx.getClientRects()[0];if(C(q,fr)<=col)return}
+  const im=[...g.querySelectorAll('img')],sn=[...g.querySelectorAll('.snap')],ih=Math.max(...im.map(i=>i.getBoundingClientRect().height)),
+    iw=im.reduce((a,i)=>a+i.offsetWidth,0),sw=sn.reduce((a,x)=>a+x.offsetWidth,0)+12*(sn.length-1)-(g.classList.contains('n2')&&!g.classList.contains('vv')?22:0),
+    avail=VH-(r.top-vr.top)-parseFloat(getComputedStyle(g).marginBottom)-12,kh=(avail-(r.height-ih))/ih,kw=(g.clientWidth-16-(sw-iw))/iw,k=Math.min(kh,kw);
+  if(k<1.08)return;g.setAttribute('data-fit','');
+  im.forEach(i=>{const h=i.getBoundingClientRect().height*k;i.style.cssText=`height:${h}px;width:auto;max-height:none;max-width:100%`});
+  sn.forEach(x=>{x.style.flex='0 0 auto'});sn[0].style.marginLeft='auto';sn[sn.length-1].style.marginRight='auto';
+  const r2=g.getBoundingClientRect();if(C(r2,f.getBoundingClientRect())!==col||r2.bottom>vr.top+VH){g.removeAttribute('data-fit');g.querySelectorAll('.snap,img').forEach(x=>x.removeAttribute('style'))}})}
 const nxOk=g=>{const nx=g.nextElementSibling;return nx&&nx.tagName==='P'};
 function bkMax(){return Math.max(0,Math.ceil(BK.pages/BK.per)-1)}
 function bkShow(anim,dir){BK.spread=Math.max(0,Math.min(BK.spread,bkMax()));const step=(BK.pw+BK.gap)*BK.per,f=$('bkFlow');
