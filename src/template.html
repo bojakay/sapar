@@ -990,6 +990,7 @@ function bkFit(f){f.querySelectorAll('p[data-tmp]').forEach(e=>e.remove());while
   f.querySelectorAll('figure.snaps').forEach(g=>{const vr=v.getBoundingClientRect(),fr=f.getBoundingClientRect(),r=g.getBoundingClientRect();
     if(r.top-vr.top>40)return;const col=C(r,fr),pv=g.previousElementSibling;if(!pv||pv.tagName!=='P')return;
     const last=()=>{const rs=pv.getClientRects();return rs[rs.length-1]},lr=last();if(!lr||C(lr,fr)!==col-1)return;
+    {const t=dayTail(g,v,VH,C,fr);if(t&&t.col===col&&t.gap>VH*.3)return}
     const gap=vr.top+VH-lr.bottom;if(gap<60)return;
     const need=gap-mg(g)-parseFloat(getComputedStyle(pv).marginBottom)-6,im=[...g.querySelectorAll('img')],sn=[...g.querySelectorAll('.snap')],n3=g.classList.contains('n3')&&!g.classList.contains('vv');
     const H0=im.map(i=>i.getBoundingClientRect().height),ih0=n3?H0[0]+H0[1]:Math.max(...H0),k0=(need-(r.height-ih0))/ih0;
@@ -1013,19 +1014,29 @@ function bkFit(f){f.querySelectorAll('p[data-tmp]').forEach(e=>e.remove());while
     if(tp!==pv&&!tp.innerHTML){tp.remove();nx.className=BKFIX[BKFIX.length-1][2]}
     });
   bkGrow(f,v,VH,C)}
-/* Фото бетте жалғыз тұрса (астында мәтін жоқ), бетке сыятындай үлкейтеміз */
+/* Фотоны үлкейту: астында бос орын болса немесе күннің соңғы бетінде бос орын қалса, сол орынның есебінен фото үлкейеді (мәтін алға жылжиды) */
+function dayTail(g,v,VH,C,fr){const d=g.closest('.day');if(!d)return null;const rs=d.getClientRects(),l=rs[rs.length-1];return l?{col:C(l,fr),gap:v.getBoundingClientRect().top+VH-l.bottom}:null}
 function bkGrow(f,v,VH,C){f.querySelectorAll('figure.snaps').forEach(g=>{if(g.classList.contains('n3')&&!g.classList.contains('vv'))return;
-  const vr=v.getBoundingClientRect(),fr=f.getBoundingClientRect(),r=g.getBoundingClientRect();if(r.top-vr.top>40)return;const col=C(r,fr);
+  const vr=v.getBoundingClientRect(),fr=f.getBoundingClientRect(),r=g.getBoundingClientRect(),col=C(r,fr),mb=parseFloat(getComputedStyle(g).marginBottom);
   let e=g,nx=null;for(let i=0;i<40&&!nx;i++){while(e&&!e.nextElementSibling)e=e.parentElement;if(!e||e===f)break;e=e.nextElementSibling;
     if(e.classList.contains('trail')||e.style.display==='none'||!e.getClientRects().length)continue;nx=e}
-  if(nx){const q=nx.getClientRects()[0];if(C(q,fr)<=col)return}
+  const below=vr.top+VH-r.bottom-mb-12,alone=!nx||C(nx.getClientRects()[0],fr)>col;let extra=0,inCol=[];const t=dayTail(g,v,VH,C,fr);
+  if(alone)extra=below;else{
+    /* бағанадағы соңғы мәтіннің астындағы бос орын (келесі блок келесі бетке ауысқан) */
+    let e2=g,bot=r.bottom;for(let i=0;i<40;i++){while(e2&&!e2.nextElementSibling)e2=e2.parentElement;if(!e2||e2===f)break;e2=e2.nextElementSibling;const q=[...e2.getClientRects()];if(!q.length)continue;
+      if(C(q[0],fr)>col)break;inCol.push(e2);q.forEach(x=>{if(C(x,fr)===col)bot=Math.max(bot,x.bottom)});if(q.some(x=>C(x,fr)>col))break}
+    const cg=vr.top+VH-bot-30;if(cg>50)extra=cg;
+    if(t&&t.col>=col&&t.col<=col+1)extra=Math.max(extra,Math.min(below+(t.col>col?VH:0),t.gap-40))}
+  if(extra<50)return;
   const im=[...g.querySelectorAll('img')],sn=[...g.querySelectorAll('.snap')],ih=Math.max(...im.map(i=>i.getBoundingClientRect().height)),
     iw=im.reduce((a,i)=>a+i.offsetWidth,0),sw=sn.reduce((a,x)=>a+x.offsetWidth,0)+12*(sn.length-1)-(g.classList.contains('n2')&&!g.classList.contains('vv')?22:0),
-    avail=VH-(r.top-vr.top)-parseFloat(getComputedStyle(g).marginBottom)-12,kh=(avail-(r.height-ih))/ih,kw=(g.clientWidth-16-(sw-iw))/iw,k=Math.min(kh,kw);
+    hmax=vr.top+VH-r.top-mb-12-(r.height-ih),kh=Math.min(ih+extra,hmax)/ih,kw=(g.clientWidth-16-(sw-iw))/iw,k=Math.min(kh,kw);
   if(k<1.08)return;g.setAttribute('data-fit','');
   im.forEach(i=>{const h=i.getBoundingClientRect().height*k;i.style.cssText=`height:${h}px;width:auto;max-height:none;max-width:100%`});
   sn.forEach(x=>{x.style.flex='0 0 auto'});sn[0].style.marginLeft='auto';sn[sn.length-1].style.marginRight='auto';
-  const r2=g.getBoundingClientRect();if(C(r2,f.getBoundingClientRect())!==col||r2.bottom>vr.top+VH){g.removeAttribute('data-fit');g.querySelectorAll('.snap,img').forEach(x=>x.removeAttribute('style'))}})}
+  const r2=g.getBoundingClientRect(),fr2=f.getBoundingClientRect(),t2=dayTail(g,v,VH,C,fr2);
+  const spill=inCol.length&&(!t||t.col>col+1)&&[...inCol[inCol.length-1].getClientRects()].some(x=>C(x,fr2)>col)&&![...inCol[inCol.length-1].getClientRects()].some(x=>C(x,fr)>col);
+  if(C(r2,fr2)!==col||r2.bottom>vr.top+VH||(t&&t2&&t2.col>t.col)||spill){g.removeAttribute('data-fit');g.querySelectorAll('.snap,img').forEach(x=>x.removeAttribute('style'))}})}
 const nxOk=g=>{const nx=g.nextElementSibling;return nx&&nx.tagName==='P'};
 function bkMax(){return Math.max(0,Math.ceil(BK.pages/BK.per)-1)}
 function bkShow(anim,dir){BK.spread=Math.max(0,Math.min(BK.spread,bkMax()));const step=(BK.pw+BK.gap)*BK.per,f=$('bkFlow');
