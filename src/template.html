@@ -205,6 +205,7 @@ body.paged .page{display:block}
 .trip .nums{display:flex;gap:16px;margin-top:12px}
 .trip .nums b{display:block;font-size:18px}.trip .nums span{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.7px}
 .trip .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.trip .th.ph{position:relative;overflow:hidden}.trip .th.ph img{width:100%;height:100%;object-fit:cover;object-position:50% 62%;display:block;transition:transform .4s}.trip:hover .th.ph img{transform:scale(1.03)}.trip .th .mini{position:absolute;right:10px;top:10px;width:104px;height:72px;padding:5px;border-radius:9px;background:var(--panel);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}.trip .th.ph{height:190px}
+.trip .th{position:relative}.trip .vc{position:absolute;left:10px;bottom:10px;display:none;align-items:center;gap:5px;padding:4px 9px;border-radius:9px;background:var(--panel);color:var(--ink);font:700 12.5px Montserrat,sans-serif;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}.trip .vc.on{display:inline-flex}.trip .vc svg{width:15px;height:15px}
 .trip .acts span{font-size:13px;font-weight:700;border:1px solid var(--line);border-radius:10px;padding:6px 11px}
 .trip .acts span{transition:background .15s,color .15s,border-color .15s}@media (hover:hover){.trip .acts span:hover{background:var(--car);color:var(--oncar);border-color:var(--car)}}.trip .acts span:active{background:var(--car);color:var(--oncar);border-color:var(--car)}
 .trip.soon{opacity:.82}
@@ -412,7 +413,7 @@ const I18N={ru:{
 'Steppe Odyssey 2026: анимацияланған маршрут картасы':'Steppe Odyssey 2026: анимированная карта маршрута',
 'Қазақстан мен Қырғызстан · 25.08–07.10.2026':'Казахстан и Кыргызстан · 25.08–07.10.2026',
 'км көлікпен':'км на авто','км трекинг':'км треккинга','күн':'день','нысан':'объектов',
-'Карта туралы':'О карте','Басты бет':'Главная','Артқа':'Назад','Анимация':'Анимация','Карта':'Карта','Күнделік':'Дневник',
+'Карта туралы':'О карте','Басты бет':'Главная','Артқа':'Назад','Анимация':'Анимация','Қаралды':'Просмотры','Карта':'Карта','Күнделік':'Дневник',
 'Нысандар мен күнделік ▾':'Объекты и дневник ▾','Схема':'Схема','Жер бедері':'Рельеф','Спутник':'Спутник',
 'Нысанды іздеу…':'Поиск объекта…','Нысанды іздеу':'Поиск объекта','Күн':'День','Тізім ▾':'Список ▾','Жасыру ▴':'Скрыть ▴',
 'Жол күнделігі':'Дорожный дневник','Steppe Odyssey 2026 · Жол күнделігі':'Steppe Odyssey 2026 · Дорожный дневник','← Артқа':'← Назад','Мазмұны':'Содержание',
@@ -463,7 +464,7 @@ const I18N={ru:{
 'Steppe Odyssey 2026: анимацияланған маршрут картасы':'Steppe Odyssey 2026: animated route map',
 'Қазақстан мен Қырғызстан · 25.08–07.10.2026':'Kazakhstan and Kyrgyzstan · 25.08–07.10.2026',
 'км көлікпен':'km by car','км трекинг':'km trekking','күн':'day','нысан':'places',
-'Карта туралы':'About the map','Басты бет':'Home','Артқа':'Back','Анимация':'Animation','Карта':'Map','Күнделік':'Diary',
+'Карта туралы':'About the map','Басты бет':'Home','Артқа':'Back','Анимация':'Animation','Қаралды':'Views','Карта':'Map','Күнделік':'Diary',
 'Нысандар мен күнделік ▾':'Places and diary ▾','Схема':'Map','Жер бедері':'Terrain','Спутник':'Satellite',
 'Нысанды іздеу…':'Search places…','Нысанды іздеу':'Search places','Күн':'Day','Тізім ▾':'List ▾','Жасыру ▴':'Hide ▴',
 'Жол күнделігі':'Travel diary','Steppe Odyssey 2026 · Жол күнделігі':'Steppe Odyssey 2026 · Travel diary','← Артқа':'← Back','Мазмұны':'Contents',
@@ -915,10 +916,10 @@ function showPage(html){if(proj!==PROJ_CONIC)reproject(PROJ_CONIC);document.body
 function home(){document.title=_t('Мен көрген әлем — сапарлар, карталар, күнделік');
   const port=innerHeight>innerWidth,still=matchMedia('(prefers-reduced-motion: reduce)').matches,hv=port?'phone':'desk';
   showPage(`<header class="hero"><video class="hero-v" muted loop playsinline autoplay preload="auto" poster="assets/hero-${hv}.jpg"${still?'':` src="assets/hero-${hv}.mp4"`}></video><div class="ptools">${langSel()}${thmBtn()}</div><div class="hero-in"><h1>${_t('Мен көрген <em>әлем</em>')}</h1><p class="lead">${_t('Асудан ашылған көрініс, көне мазардың тыныштығы, жол бойындағы ауыл мен бейтаныс адамның жылы сөзі. Әр сапардың өз оқиғасы бар, мұнда соның бәрімен бөлісемін.')}</p></div></header>
-  <div class="wrap hw"><div class="trips">${TRIPS.map(x=>`<a class="trip card${x.ready?'':' soon'}" href="#/${x.id}"><span class="th${x.cover?' ph':''}">${x.cover?`<img src="${x.cover}" alt="" loading="lazy">${x.ready?`<span class="mini">${thumbSVG()}</span>`:''}`:x.ready?thumbSVG():emptySVG()}</span><div class="bd"><h2>${x.t} <span>${x.y}</span></h2><div class="where">${x.where}</div>${x.ready?`<div class="nums">${x.nums.map(n=>`<div><b>${n[0]}</b><span>${n[1]}</span></div>`).join('')}</div><div class="acts"><span class="pri">${_t('Анимация')}</span><span data-go="#/${x.id}/map">${_t('Карта')}</span><span data-go="#/${x.id}/book">${_t('Күнделік')}</span></div>`:'<span class="badge">'+_t('Дайындалуда')+'</span>'}</div></a>`).join('')}</div>
+  <div class="wrap hw"><div class="trips">${TRIPS.map(x=>`<a class="trip card${x.ready?'':' soon'}" href="#/${x.id}"><span class="th${x.cover?' ph':''}">${x.cover?`<img src="${x.cover}" alt="" loading="lazy">${x.ready?`<span class="mini">${thumbSVG()}</span>`:''}`:x.ready?thumbSVG():emptySVG()}${x.ready?`<span class="vc" data-vc="${x.id}" title="${_t('Қаралды')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><b></b></span>`:''}</span><div class="bd"><h2>${x.t} <span>${x.y}</span></h2><div class="where">${x.where}</div>${x.ready?`<div class="nums">${x.nums.map(n=>`<div><b>${n[0]}</b><span>${n[1]}</span></div>`).join('')}</div><div class="acts"><span class="pri">${_t('Анимация')}</span><span data-go="#/${x.id}/map">${_t('Карта')}</span><span data-go="#/${x.id}/book">${_t('Күнделік')}</span></div>`:'<span class="badge">'+_t('Дайындалуда')+'</span>'}</div></a>`).join('')}</div>
   <div class="feat">${[['Анимация','Сапар күн-күнімен, көлік жүрген жолмен көрсетіледі.'],['Карта','Барлық нысан бір картада: түрі мен күні бойынша сүзіп, кез келгенін үлкейтіп қарауға болады.'],['Күнделік','Әр нысан туралы жолда жазылған жазба.'],['Жүктеп алу','Маршрут GPX пен KML форматында, нысандар тізімі CSV форматында.']].map(([a,b])=>`<div><b>${_t(a)}</b>${_t(b)}</div>`).join('')}</div>
   <div class="foot">${_t('Маршруттар нақты жүрілген жол бойынша салынған. Негізгі карта: Natural Earth.')}${LANG!=='kk'?'<br>'+_t('AI_NOTE'):''}</div></div>`);
-  $('page').querySelectorAll('[data-go]').forEach(e=>e.onclick=ev=>{ev.preventDefault();ev.stopPropagation();location.hash=e.dataset.go})}
+  $('page').querySelectorAll('[data-go]').forEach(e=>e.onclick=ev=>{ev.preventDefault();ev.stopPropagation();location.hash=e.dataset.go});vcShow()}
 function soon(id){const x=TRIPS.find(z=>z.id===id);document.title=`${x.t} ${x.y} — ${_t('Мен көрген әлем')}`;
   showPage(`<div class="wrap"><div class="pgnav"><button onclick="location.hash='#/'">⌂ ${_t('Басты бет')}</button><button onclick="history.length>1?history.back():location.hash='#/'">${_t('← Артқа')}</button>${langSel()}${thmBtn()}</div><div class="brand" style="margin-top:28px">${_t('Дайындалуда')}</div><h1>${x.t} ${x.y}</h1><p class="lead">${x.where}. ${_t('Бұл сапардың картасы мен күнделігі дайындалып жатыр. Мұнда да Steppe Odyssey 2026 сияқты анимация, нысандар картасы, күнделік және жүктеп алуға болатын маршрут болады.')}</p>
   <div class="trips" style="margin-top:30px"><div class="trip card soon" style="cursor:default"><span class="th">${emptySVG()}</span><div class="bd"><span class="badge" style="margin-top:0">${_t('Маршрут пен нысандар жақында қосылады')}</span></div></div></div></div>`)}
@@ -1041,9 +1042,21 @@ addEventListener('resize',()=>{if(document.body.classList.contains('reading')){c
 addEventListener('keydown',e=>{if(!document.body.classList.contains('reading'))return;if(e.key==='ArrowRight'){e.stopImmediatePropagation();bkTurn(1)}if(e.key==='ArrowLeft'){e.stopImmediatePropagation();bkTurn(-1)}if(e.key==='Escape')$('bkClose').click()},true);
 (()=>{let x0=null;$('book').addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});$('book').addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>40)bkTurn(dx<0?1:-1)})})();
 let booted=false;
+// ----- көрулер санағышы (GoatCounter) -----
+/* GC — иесінің GoatCounter мекенжайындағы код (мысалы 'menkorgenalem'). Бос болса, санағыш мүлде істемейді.
+   Әр сапар бір бет ашылғанда бір рет саналады (/kz2026), карточкада сан VC_MIN-нен асқанда ғана көрінеді.
+   Иесі өз кірулерін санатпау үшін сайтты бір рет ?nocount=1 арқылы ашады (?nocount=0 — қайта санату). */
+const GC='',VC_MIN=100;
+(()=>{const q=new URLSearchParams(location.search).get('nocount');if(q!=null)try{q==='0'?localStorage.removeItem('sapar-nocount'):localStorage.setItem('sapar-nocount','1')}catch(e){}})();
+const VC_SENT=new Set();
+function vcHit(id){if(!GC||VC_SENT.has(id)||navigator.webdriver)return;VC_SENT.add(id);try{if(localStorage.getItem('sapar-nocount'))return}catch(e){}
+  const i=new Image();i.src=`https://${GC}.goatcounter.com/count?p=${encodeURIComponent('/'+id)}&t=${encodeURIComponent(id)}&rnd=${Math.random().toString(36).slice(2)}`}
+function vcShow(){if(!GC)return;document.querySelectorAll('[data-vc]').forEach(el=>{fetch(`https://${GC}.goatcounter.com/counter/${encodeURIComponent('/'+el.dataset.vc)}.json`).then(r=>r.ok?r.json():null).then(j=>{if(!j)return;
+  const n=parseInt(String(j.count).replace(/\D/g,''),10);if(!(n>=VC_MIN))return;el.querySelector('b').textContent=n.toLocaleString(LANG==='en'?'en-US':'ru-RU');el.classList.add('on')}).catch(()=>{})})}
 function route(){document.body.classList.remove('reading');const h=location.hash||'#/';let m;
   if(h==='#/'||h==='#'){home();return}
   if(m=h.match(/^#\/(uz2024|ist2024)\/?/)){soon(m[1]);return}
+  vcHit('kz2026');
   document.body.classList.remove('paged');document.title=_t('Steppe Odyssey 2026 — 44 күн, 22 мың шақырым');
   resize();
   if(m=h.match(/^#\/kz2026\/book(?:\/(\d+))?$/)){if(!booted){setMode('story');t=0;fitAll();updateUI();booted=true}$('mBook').classList.add('on');openBook(m[1]?'bkp-'+m[1]:null);return}
