@@ -204,7 +204,7 @@ body.paged .page{display:block}
 .trip .where{color:var(--muted);font-size:13.5px;margin-top:4px}
 .trip .nums{display:flex;gap:16px;margin-top:12px}
 .trip .nums b{display:block;font-size:18px}.trip .nums span{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.7px}
-.trip .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.trip .th.ph{position:relative;overflow:hidden}.trip .th.ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}.trip:hover .th.ph img{transform:scale(1.03)}.trip .th .mini{position:absolute;right:10px;bottom:10px;width:104px;height:72px;padding:5px;border-radius:9px;background:var(--panel);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}.trip .th.ph{height:190px}
+.trip .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.trip .th.ph{position:relative;overflow:hidden}.trip .th.ph img{width:100%;height:100%;object-fit:cover;object-position:50% 62%;display:block;transition:transform .4s}.trip:hover .th.ph img{transform:scale(1.03)}.trip .th .mini{position:absolute;right:10px;top:10px;width:104px;height:72px;padding:5px;border-radius:9px;background:var(--panel);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}.trip .th.ph{height:190px}
 .trip .acts span{font-size:13px;font-weight:700;border:1px solid var(--line);border-radius:10px;padding:6px 11px}
 .trip .acts span.pri{background:var(--car);color:var(--oncar);border-color:var(--car)}
 .trip.soon{opacity:.82}
@@ -873,7 +873,7 @@ document.addEventListener('click',async ev=>{const a=ev.target.closest('a[data-g
 window.__genFile=genFile;
 // ----- pages -----
 const TRIPS=[
- {id:'kz2026',t:'Steppe Odyssey',y:'2026',where:_t('Қазақстан мен Қырғызстан · 25.08–07.10.2026'),nums:[['44',_t('күн_pl')],['22 465',KM],[String(TOTPL),_t('нысан')]],ready:true},
+ {id:'kz2026',t:'Steppe Odyssey',y:'2026',where:_t('Қазақстан мен Қырғызстан · 25.08–07.10.2026'),nums:[['44',_t('күн_pl')],['22 465',KM],[String(TOTPL),_t('нысан')]],ready:true,cover:'assets/cover-kz2026.jpg'},
  {id:'uz2024',t:_t('Өзбекстан'),y:'2024',where:_t('Өзбекстанды толық аралау'),ready:false},
  {id:'ist2024',t:_t('Стамбул'),y:'2024',where:_t('Авторлық жаяу маршруттар'),ready:false}];
 function thumbSVG(){const b=ALLBB,w=b[1][0]-b[0][0],h=b[1][1]-b[0][1],pad=w*.08;
