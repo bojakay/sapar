@@ -515,6 +515,7 @@ const I18N={ru:{
 const LANG=document.documentElement.lang||'kk', L=I18N[LANG]||{};
 const _t=s=>L[s]??s.replace(/_pl$/,''), KM=_t('км');
 const TRD=(DATA.tr||{})[LANG]||{}, TP=id=>(TRD.places||{})[id]||{};
+const DT=d=>(TRD.days||{})[d.n]||d.t;
 const PN=p=>TP(p.id).name||p.name, PS=p=>TP(p.id).summ||p.summ, PLB=p=>TP(p.id).label||p.label, SL=l=>(TRD.segs||{})[l]||l;
 const NOTEH=p=>{const t=TP(p.id).note;return (LANG!=='kk'&&!t&&p.note?`<p class="orig">${_t('Күнделік жазбасы әзірге тек қазақша.')}</p>`:'')+(t||p.note||'').split(/\n+/).filter(Boolean).map(x=>`<p>${esc(x)}</p>`).join('')};
 const DAYN=n=>LANG==='ru'?`День ${n}`:LANG==='en'?`Day ${n}`:`${n}-күн`;
@@ -967,9 +968,9 @@ function bkPlace(p,hide){let h=NOTEH(p);const ph=BKPH[p.id]||[],hd=hide?`<span i
   const sp=bkSplit(h);if(sp)return hd+sp[0]+sn+sp[1];const i=h.indexOf('</p>');return hd+(i>=0&&i<700?h.slice(0,i+4)+sn+h.slice(i+4):sn+h)}
 const bkHas=p=>p.note||(BKPH[p.id]||[]).length;
 function bkBuild(){const parts=[`<div class="cover"><div class="k">${_t('Жол күнделігі')}</div><h1>Steppe Odyssey 2026</h1><div class="s">${_t('Қазақстан мен Қырғызстан<br>25 тамыз – 7 қазан 2026')}</div><div class="orn">✦ ✦ ✦</div><div class="s">${_t('44 күн · 22 465 км')}</div>${LANG!=='kk'?`<div class="ai">${_t('AI_SHORT')}</div>`:''}</div>`];
-  days.forEach(d=>{const ps=d.places.filter(bkHas);if(!ps.length)return;const r0=d.places[0]&&/\s[–-]\s/.test(PN(d.places[0])),t0=r0?PN(d.places[0]):d.places.length>1?PN(d.places[0])+' → '+PN(d.places[d.places.length-1]):PN(d.places[0]);parts.push(`<div class="day" id="bkd-${d.n}"><div class="dhead"><div class="dstamp">${DAYN(d.n)}<small>${shortDate(d.date)}</small></div><div><h2>${esc(t0)}</h2><div class="dd">${fmtDate(d.date)}</div></div></div>`+bkRoute(d)+ps.map(p=>bkPlace(p,r0&&p===d.places[0])).join('<div class="trail" aria-hidden="true"></div>')+'</div>')});
+  days.forEach(d=>{const ps=d.places.filter(bkHas);if(!ps.length)return;const r0=d.places[0]&&/\s[–-]\s/.test(PN(d.places[0])),t0=DT(d)?DT(d):r0?PN(d.places[0]):d.places.length>1?PN(d.places[0])+' → '+PN(d.places[d.places.length-1]):PN(d.places[0]);parts.push(`<div class="day" id="bkd-${d.n}"><div class="dhead"><div class="dstamp">${DAYN(d.n)}<small>${shortDate(d.date)}</small></div><div><h2>${esc(t0)}</h2><div class="dd">${fmtDate(d.date)}</div></div></div>`+bkRoute(d)+ps.map(p=>bkPlace(p,r0&&p===d.places[0])).join('<div class="trail" aria-hidden="true"></div>')+'</div>')});
   parts.push('<div class="orn">✦</div>');$('bkFlow').innerHTML=parts.join('');
-  $('bkToc').innerHTML='<option value="">'+_t('Мазмұны')+'</option>'+days.filter(d=>d.places.some(bkHas)).map(d=>`<option value="${d.n}">${DAYN(d.n)} · ${shortDate(d.date)}</option>`).join('');BK.built=true}
+  $('bkToc').innerHTML='<option value="">'+_t('Мазмұны')+'</option>'+days.filter(d=>d.places.some(bkHas)).map(d=>`<option value="${d.n}">${DAYN(d.n)} · ${DT(d)?esc(DT(d)):shortDate(d.date)}</option>`).join('');BK.built=true}
 function bkLayout(){const st=document.querySelector('.bk-stage').getBoundingClientRect(),two=st.width>=900;BK.per=two?2:1;
   const H=Math.min(st.height-10,900),W=Math.min(st.width-8,two?Math.min(1180,H*1.45):Math.min(560,H*.72));
   const bk=$('bk');bk.style.width=W+'px';bk.style.height=H+'px';bk.classList.toggle('two',two);
