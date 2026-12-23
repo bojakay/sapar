@@ -914,13 +914,13 @@ const TRIPS=[
  {id:'kz2026',t:'Steppe Odyssey',y:'2026',where:_t('Қазақстан мен Қырғызстан · 25.08–07.10.2026'),nums:[['44',_t('күн_pl')],['22 465',KM],[String(TOTPL),_t('нысан')]],ready:true,cover:'assets/cover-kz2026.jpg'},
  {id:'uz2024',t:_t('Өзбекстан'),y:'2024',where:_t('Өзбекстанды толық аралау'),ready:false,cover:'assets/cover-uz2024.jpg'},
  {id:'ist2024',t:_t('Ыстамбұл'),y:'2024',where:_t('Авторлық жаяу маршруттар'),ready:false,cover:'assets/cover-ist2024.jpg?v=2'},
- {id:'kishi-almaty',t:_t('Кіші Алматы айналма соқпағы'),y:'',where:_t('Қазақстан'),ready:false},
- {id:'bukreev',t:_t('Букреев шыңына сапар'),y:'',where:_t('Қазақстан'),ready:false},
- {id:'oral-aktobe',t:_t('Орал – Ақтөбе экспедициясы'),y:'',where:_t('Қазақстан'),ready:false},
- {id:'makhambet',t:_t('Махамбет батырға тағзым'),y:'',where:_t('Қазақстан'),ready:false},
- {id:'krakow',t:_t('Краковтағы бір күн'),y:'',where:_t('Польша'),ready:false},
- {id:'gdansk2026',t:_t('Гданьск'),y:'2026',where:_t('Польша'),ready:false},
- {id:'toryatbasy',t:_t('Торыатбасы тауы мен Шалқар көлі'),y:'',where:_t('Қазақстан'),ready:false},
+ {id:'kishi-almaty',t:_t('Кіші Алматы айналма соқпағы'),y:'',where:_t('Қазақстан'),ready:false,cover:'assets/cover-kishi-almaty.jpg'},
+ {id:'bukreev',t:_t('Букреев шыңына сапар'),y:'',where:_t('Қазақстан'),ready:false,cover:'assets/cover-bukreev.jpg'},
+ {id:'oral-aktobe',t:_t('Орал – Ақтөбе экспедициясы'),y:'',where:_t('Қазақстан'),ready:false,cover:'assets/cover-oral-aktobe.jpg'},
+ {id:'makhambet',t:_t('Махамбет батырға тағзым'),y:'',where:_t('Қазақстан'),ready:false,cover:'assets/cover-makhambet.jpg'},
+ {id:'krakow',t:_t('Краковтағы бір күн'),y:'',where:_t('Польша'),ready:false,cover:'assets/cover-krakow.jpg'},
+ {id:'gdansk2026',t:_t('Гданьск'),y:'2026',where:_t('Польша'),ready:false,cover:'assets/cover-gdansk2026.jpg'},
+ {id:'toryatbasy',t:_t('Торыатбасы тауы мен Шалқар көлі'),y:'',where:_t('Қазақстан'),ready:false,cover:'assets/cover-toryatbasy.jpg'},
  {id:'terra',t:_t('Терра алаңына серуен'),y:'',where:'',ready:false}];
 const SOONRE=new RegExp('^#\\/('+TRIPS.filter(x=>!x.ready).map(x=>x.id).join('|')+')(?:\\/|$)');
 function thumbSVG(){const b=ALLBB,w=b[1][0]-b[0][0],h=b[1][1]-b[0][1],pad=w*.08;
