@@ -447,7 +447,7 @@ const I18N={ru:{
 'Файлды жүктеу сәтсіз болды. Кейінірек қайталап көріңіз.':'Не удалось скачать файл. Попробуйте позже.',
 'Кіші Алматы айналма соқпағы':'Кольцевая тропа Малой Алматинки','Букреев шыңына сапар':'Поход на пик Букреева','Орал – Ақтөбе экспедициясы':'Экспедиция Уральск – Актобе',
 'Махамбет батырға тағзым':'Дань памяти Махамбету','Краковтағы бір күн':'Один день в Кракове','Гданьск':'Гданьск','Торыатбасы тауы мен Шалқар көлі':'Гора Торыатбасы и озеро Шалкар',
-'Терра алаңына серуен':'Прогулка к площадке Терра','Бозжыра':'Бозжира','Маңғыстау':'Мангистау','Қазақстан':'Казахстан','Польша':'Польша',
+'Терра алаңына серуен':'Прогулка к площадке Терра','Бозжыра':'Бозжира','Көшпенділер қаласы':'Город кочевников','Маңғыстау':'Мангистау','Қазақстан':'Казахстан','Польша':'Польша',
 'Өзбекстан':'Узбекистан','Ыстамбұл':'Стамбул','Өзбекстанды толық аралау':'Узбекистан вдоль и поперёк','Авторлық жаяу маршруттар':'Авторские пешеходные маршруты',
 'Мен көрген әлем':'Мир моими глазами','Мен көрген <em>әлем</em>':'<em>Мир</em> моими глазами',
 'Мен көрген әлем — сапарлар, карталар, күнделік':'Мир моими глазами — путешествия, карты, дневник',
@@ -501,7 +501,7 @@ const I18N={ru:{
 'Файлды жүктеу сәтсіз болды. Кейінірек қайталап көріңіз.':'The download failed. Please try again later.',
 'Кіші Алматы айналма соқпағы':'Malaya Almatinka loop trail','Букреев шыңына сапар':'Trip to Boukreev Peak','Орал – Ақтөбе экспедициясы':'Oral – Aktobe expedition',
 'Махамбет батырға тағзым':'A tribute to Makhambet','Краковтағы бір күн':'A day in Kraków','Гданьск':'Gdańsk','Торыатбасы тауы мен Шалқар көлі':'Toryatbasy Mountain and Lake Shalkar',
-'Терра алаңына серуен':'A walk to Terra','Бозжыра':'Bozzhyra','Маңғыстау':'Mangystau','Қазақстан':'Kazakhstan','Польша':'Poland',
+'Терра алаңына серуен':'A walk to Terra','Бозжыра':'Bozzhyra','Көшпенділер қаласы':'City of Nomads','Маңғыстау':'Mangystau','Қазақстан':'Kazakhstan','Польша':'Poland',
 'Өзбекстан':'Uzbekistan','Ыстамбұл':'Istanbul','Өзбекстанды толық аралау':'Across all of Uzbekistan','Авторлық жаяу маршруттар':'Original walking routes',
 'Мен көрген әлем':'The world through my eyes','Мен көрген <em>әлем</em>':'The <em>world</em> through my eyes',
 'Мен көрген әлем — сапарлар, карталар, күнделік':'The world through my eyes — journeys, maps, diary',
@@ -923,7 +923,8 @@ const TRIPS=[
  {id:'krakow',t:_t('Краковтағы бір күн'),y:'',where:_t('Польша'),ready:false,cover:'assets/cover-krakow.jpg'},
  {id:'gdansk2026',t:_t('Гданьск'),y:'2026',where:_t('Польша'),ready:false,cover:'assets/cover-gdansk2026.jpg'},
  {id:'toryatbasy',t:_t('Торыатбасы тауы мен Шалқар көлі'),y:'',where:_t('Қазақстан'),ready:false,cover:'assets/cover-toryatbasy.jpg'},
- {id:'terra',t:_t('Терра алаңына серуен'),y:'',where:'',ready:false,cover:'assets/cover-terra.jpg'}];
+ {id:'terra',t:_t('Терра алаңына серуен'),y:'',where:'',ready:false,cover:'assets/cover-terra.jpg'},
+ {id:'nomad-city',t:_t('Көшпенділер қаласы'),y:'',where:_t('Қазақстан'),ready:false,cover:'assets/cover-nomad-city.jpg'}];
 const SOONRE=new RegExp('^#\\/('+TRIPS.filter(x=>!x.ready).map(x=>x.id).join('|')+')(?:\\/|$)');
 function thumbSVG(){const b=ALLBB,w=b[1][0]-b[0][0],h=b[1][1]-b[0][1],pad=w*.08;
   const pts=days.flatMap(d=>d.segs.filter(s=>s.mode==='car')).map(s=>s.P.filter((q,i)=>i%3===0||i===s.P.length-1).map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join(' '));
