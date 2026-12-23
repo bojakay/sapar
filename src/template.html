@@ -923,7 +923,7 @@ const TRIPS=[
  {id:'krakow',t:_t('Краковтағы бір күн'),y:'',where:_t('Польша'),ready:false,cover:'assets/cover-krakow.jpg'},
  {id:'gdansk2026',t:_t('Гданьск'),y:'2026',where:_t('Польша'),ready:false,cover:'assets/cover-gdansk2026.jpg'},
  {id:'toryatbasy',t:_t('Торыатбасы тауы мен Шалқар көлі'),y:'',where:_t('Қазақстан'),ready:false,cover:'assets/cover-toryatbasy.jpg'},
- {id:'terra',t:_t('Терра алаңына серуен'),y:'',where:'',ready:false}];
+ {id:'terra',t:_t('Терра алаңына серуен'),y:'',where:'',ready:false,cover:'assets/cover-terra.jpg'}];
 const SOONRE=new RegExp('^#\\/('+TRIPS.filter(x=>!x.ready).map(x=>x.id).join('|')+')(?:\\/|$)');
 function thumbSVG(){const b=ALLBB,w=b[1][0]-b[0][0],h=b[1][1]-b[0][1],pad=w*.08;
   const pts=days.flatMap(d=>d.segs.filter(s=>s.mode==='car')).map(s=>s.P.filter((q,i)=>i%3===0||i===s.P.length-1).map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join(' '));
